@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovation course study guide</title>
+<meta name="claude:search" content="Interactive study guide that maps every reading of an innovation and entrepreneurship course against its cases and movies. Click cells in a theory by case matrix for explanations, browse paper-by-paper notes, a paper cross-correlation heatmap, a same-idea-different-words table, and a TeleSense unit-economics calculator. Looks like a clean data-dense reference sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Direction: black room, one red. Left rail, vertical film-credit column heads, bars not dots. */
+:root{
+  --bg:#0a0a0a; --surface:#131313; --raise:#1b1b1b; --ink:#f2ede8; --muted:#9a948e; --line:#2b2b2b;
+  --red:#ff2b2b; --red-d:#8f1414; --red-dd:#3a0d0d;
+  --disp:"Unbounded","Arial Black",Impact,sans-serif; --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-text-size-adjust:100%;display:grid;grid-template-columns:230px minmax(0,1fr);align-items:start}
+body>*{grid-column:2;min-width:0}
+h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance}
+a{color:var(--red)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+::selection{background:var(--red);color:#000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* rail */
+.nav{grid-column:1;grid-row:1 / span 30;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 0 20px;border-right:1px solid var(--line);background:#050505;counter-reset:nv;overflow:auto}
+.brand{font:500 12px/1.5 var(--mono);color:var(--muted);padding:0 22px 26px;text-transform:uppercase;letter-spacing:.06em}
+.brand b{color:var(--red);font-weight:500}
+.nav a{counter-increment:nv;color:var(--ink);text-decoration:none;padding:11px 22px;font:500 14px var(--sans);display:flex;gap:12px;align-items:baseline;border-left:3px solid transparent}
+.nav a::before{content:counter(nv);font:500 11px var(--mono);color:var(--red);width:14px}
+.nav a:hover{background:var(--red);color:#000;border-left-color:#000}
+.nav a:hover::before{color:#000}
+@media (max-width:900px){
+  body{grid-template-columns:1fr}
+  body>*{grid-column:1}
+  .nav{grid-column:1;grid-row:auto;position:sticky;top:0;z-index:20;height:auto;flex-direction:row;padding:0;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{display:none}
+  .nav a{white-space:nowrap;padding:14px 14px;border-left:0}
+}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* hero */
+header.top{padding:56px 0 24px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 85% 0%,var(--red-dd),transparent 60%)}
+.kicker{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--red);margin:0 0 18px}
+header.top h1{font-weight:900;font-size:clamp(40px,8.4vw,104px);line-height:.98;letter-spacing:-.03em;text-transform:uppercase}
+header.top h1 em{font-style:normal;color:var(--red);display:block}
+.deck{max-width:52ch;font-size:18px;color:var(--ink);margin:22px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:30px}
+.stat{padding:2px 28px 2px 0;margin-right:28px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{font:800 40px/1.1 var(--disp);color:var(--ink);display:block}
+.stat span{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* sections */
+section.blk{padding:64px 0 8px}
+section.blk>.wrap>h2{font-weight:800;font-size:clamp(26px,4vw,44px);line-height:1.05;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:12px;padding-left:18px;border-left:8px solid var(--red)}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 20px;padding-left:26px}
+.legend{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:0 0 14px;padding-left:26px;font:400 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.legend .sw{display:inline-flex;align-items:center;gap:8px}
+.chip{display:inline-block;min-width:20px;text-align:center;padding:0 5px;font:500 11px/18px var(--mono);border:1px solid var(--muted);color:var(--muted)}
+.chip.A{border-color:var(--ink);color:var(--ink)}
+.chip.B{border-color:var(--red);color:var(--red)}
+.chip.C{border-style:dashed}
+.sq{display:inline-block;width:10px;background:var(--red);vertical-align:bottom}
+.sq.s0{height:2px;background:var(--line)}.sq.s1{height:9px;opacity:.5}.sq.s2{height:15px;opacity:.78}.sq.s3{height:22px}
+.tools{display:flex;gap:0;flex-wrap:wrap;margin:0 0 14px 26px}
+.tools button{background:transparent;border:1px solid var(--line);margin-right:-1px;padding:7px 16px;cursor:pointer;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tools button:hover{color:var(--ink);border-color:var(--ink);position:relative}
+.tools button[aria-pressed="true"]{background:var(--red);color:#000;border-color:var(--red)}
+.hide{display:none!important}
+
+/* matrix: vertical credit-roll headers, equalizer bars */
+.mxscroll{overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-left:26px;max-height:none}
+table.mx{border-collapse:collapse;width:100%}
+.mx th,.mx td{padding:0;border:0}
+.mx thead th{vertical-align:bottom;padding:0 0 10px;min-width:58px;text-align:center;font-weight:500;font-size:13px;border-bottom:1px solid var(--ink)}
+.mx thead th>div{writing-mode:vertical-rl;transform:rotate(180deg);height:128px;display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:0 auto;white-space:nowrap;font-weight:600;letter-spacing:.01em}
+.mx thead th .d{font:400 11px var(--mono);color:var(--muted)}
+.mx thead th.k-movie>div{color:var(--ink)}
+.mx thead th.k-case>div{color:var(--red)}
+.mx th.rh{text-align:left;padding:10px 16px 10px 0;min-width:190px;max-width:240px;font-weight:500;border-bottom:1px solid var(--line);position:sticky;left:0;background:var(--bg);z-index:2}
+.mx thead th.rh{border-bottom:1px solid var(--ink);vertical-align:bottom}
+.mx .rh a{color:var(--ink);text-decoration:none;font-weight:600}
+.mx .rh a:hover{color:var(--red);text-decoration:underline}
+.mx .rh .d{font:400 11px var(--mono);color:var(--muted)}
+.mx td{border-bottom:1px solid var(--line);padding:0 3px}
+.mx td button{position:relative;isolation:isolate;display:block;width:100%;height:56px;border:0;background:transparent;cursor:pointer;font:500 11px var(--mono);color:var(--muted);padding:0}
+.mx td button::before{content:"";z-index:-1;position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--line)}
+.mx td button.s1::before,.mx td button.s2::before,.mx td button.s3::before{background:var(--red);height:var(--h);transition:filter .15s}
+.mx td button.s1{--h:14px;color:transparent}.mx td button.s1::before{opacity:.45}
+.mx td button.s2{--h:30px;color:#000}.mx td button.s2::before{opacity:.8}
+.mx td button.s3{--h:48px;color:#000}
+.mx td button.s2,.mx td button.s3{display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px}
+.mx td button.s0{cursor:default}
+.mx td button:hover::before{filter:brightness(1.35)}
+.mx td button[aria-pressed="true"]{background:var(--red-dd)}
+.mx td button[aria-pressed="true"]::before{background:#fff}
+.mx td.sum,.mx th.sum{font:500 12px var(--mono);color:var(--muted);text-align:center;padding:8px;border-bottom:1px solid var(--line)}
+.mx tbody tr:last-child td,.mx tbody tr:last-child th{border-bottom:0}
+#xmx thead th>div{height:104px}
+
+/* by paper */
+.tools#x{margin-left:26px}
+#paperlist{margin-left:26px}
+details.paper{border-top:1px solid var(--line)}
+details.paper:last-child{border-bottom:1px solid var(--line)}
+details.paper>summary{cursor:pointer;list-style:none;padding:18px 4px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+details.paper>summary::-webkit-details-marker{display:none}
+details.paper>summary::before{content:"+";font:500 18px var(--mono);color:var(--red);width:16px}
+details.paper[open]>summary::before{content:"–"}
+details.paper>summary:hover .t{color:var(--red)}
+details.paper .t{font:700 17px/1.25 var(--disp);letter-spacing:-.01em;flex:1 1 360px}
+details.paper .a{color:var(--muted);font-size:13px}
+details.paper[open]{background:linear-gradient(90deg,var(--red-dd),transparent 22%)}
+.pbody{padding:4px 4px 26px 30px;display:grid;gap:18px}
+.pbody .gist{margin:0;max-width:72ch;font-size:16px}
+.evnote{font-size:12.5px;color:var(--muted);margin:0;font-family:var(--mono)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.vocab div{padding:10px 12px;font-size:14px;background:var(--bg)}
+.vocab b{display:block;font:500 12px var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.vocab span{color:var(--ink);opacity:.82}
+.cs{display:grid;gap:0}
+.cs .item{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.cs .item h4{margin:0;font:600 14px var(--sans)}
+.cs .item p{margin:3px 0 0;font-size:14.5px;max-width:78ch}
+.pill{display:inline-block;font:500 12px var(--mono);padding:2px 8px;background:var(--raise);color:var(--ink);white-space:nowrap}
+.pill.p2{background:var(--red-d)}.pill.p3{background:var(--red);color:#000}
+.cs .item .pill{align-self:start;text-align:center}
+
+/* verdicts */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-left:26px}
+.card{background:var(--bg);padding:20px 20px 22px;display:grid;gap:12px;align-content:start}
+.card:hover{background:var(--surface)}
+.card h3{font-size:19px;line-height:1.15;letter-spacing:-.01em;text-transform:uppercase}
+.card .kind{font:500 11px var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.1em}
+.card ul{margin:0;padding:0;list-style:none;font-size:14px}
+.card li{margin:6px 0;padding-left:20px;position:relative}
+.card .rg~ul li::before{content:"+";position:absolute;left:2px;color:var(--ink);font-family:var(--mono)}
+.card .wg~ul li::before{content:"–";position:absolute;left:2px;color:var(--red);font-family:var(--mono)}
+.card .rg,.card .wg{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.card .rg{color:var(--ink)}.card .wg{color:var(--red)}
+.card .syn{margin:0;font-size:14px;color:var(--muted)}
+.top3{display:flex;gap:6px;flex-wrap:wrap}
+.top3 a{font:500 11px var(--mono);text-decoration:none;border:1px solid var(--red);color:var(--red);padding:2px 8px}
+.top3 a:hover{background:var(--red);color:#000}
+
+/* rosetta */
+.rgrid{display:grid;gap:0;margin-left:26px}
+.rrow{padding:18px 0;border-top:1px solid var(--line)}
+.rrow:last-child{border-bottom:1px solid var(--line)}
+.rrow h3{font-size:17px;letter-spacing:-.01em;margin-bottom:10px;text-transform:uppercase}
+.rrow dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 22px}
+.rrow dl div{display:flex;gap:10px;font-size:14px}
+.rrow dt{font:500 11px var(--mono);color:var(--red);min-width:56px;padding-top:3px;text-transform:uppercase}
+.rrow dd{margin:0}
+#cross .mxscroll{margin-left:26px}
+#toppairs{margin-left:26px!important;font-size:14px}
+#cross h3{margin-left:26px!important;font-size:16px!important;text-transform:uppercase}
+
+/* workbench */
+.wb{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:28px;align-items:start;margin-left:26px}
+@media (max-width:900px){.wb{grid-template-columns:1fr}}
+.inputs{display:grid;gap:14px}
+.inputs fieldset{border:1px solid var(--line);padding:12px 16px 14px;display:grid;grid-template-columns:1fr 110px;gap:8px 14px;align-items:center;margin:0}
+.inputs legend{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--red);padding:0 8px}
+.inputs label{font-size:13px;color:var(--muted)}
+.inputs input{width:100%;padding:6px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--mono);text-align:right}
+.inputs input:focus{border-color:var(--red);outline:0}
+.outs{display:grid;gap:22px}
+.ocard{border-left:4px solid var(--red);padding:2px 0 2px 18px}
+.ocard h3{font-size:14px;text-transform:uppercase;margin-bottom:8px;letter-spacing:.02em}
+table.o{width:100%;border-collapse:collapse;font-size:14px}
+table.o td{padding:6px 0;border-bottom:1px solid var(--line)}
+table.o td:last-child{text-align:right;font:500 14px var(--mono);font-variant-numeric:tabular-nums}
+table.o tr:last-child td{border-bottom:0}
+.verdict{font-weight:600}.verdict.bad{color:var(--red)}.verdict.good{color:var(--ink)}.verdict.mid{color:var(--muted)}
+.notes{margin:20px 0 0 26px;padding-left:18px;color:var(--muted);font-size:13px;max-width:90ch}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:130px 1fr 80px;gap:10px;align-items:center;font:400 12px var(--mono);color:var(--muted)}
+.bar i{display:block;height:12px;background:var(--ink)}
+.bar .cacbar{background:var(--red)}
+.bar span.v{text-align:right;color:var(--ink)}
+
+/* sources */
+#sources .legend{margin-left:0}
+#evtable{margin-left:26px}
+.evrow{display:grid;grid-template-columns:auto minmax(150px,240px) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.evrow .n{color:var(--muted)}
+@media (max-width:640px){.evrow{grid-template-columns:auto 1fr}.evrow .n{grid-column:1/-1}}
+footer{padding:56px 28px 140px;color:var(--muted);font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+
+/* explanation sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--red);color:#000;max-height:46vh;overflow:auto}
+.sheet-in{max-width:1100px;margin:0 auto;padding:16px 28px 20px;position:relative}
+@media (min-width:901px){.sheet{left:230px}}
+.sheet .x{position:absolute;right:28px;top:14px;background:#000;color:var(--ink);border:0;padding:5px 12px;cursor:pointer;font:500 12px var(--mono);text-transform:uppercase}
+.sh-head{display:flex;gap:12px;align-items:center;padding-right:90px;flex-wrap:wrap}
+.sh-head h3{font-size:19px;letter-spacing:-.01em;text-transform:uppercase}
+.sheet .pill,.sheet .pill.p2,.sheet .pill.p3{background:#000;color:var(--red)}
+.sh-txt{margin:10px 0 6px;max-width:80ch;font-size:16px;font-weight:500}
+.sh-meta{margin:0;font:400 11.5px var(--mono);max-width:90ch;opacity:.8}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="brand">13 theories<br>10 stories<br><b>1 verdict</b></div>
+  <a href="#matrix">Matrix</a><a href="#papers">By paper</a><a href="#cases">Verdicts</a><a href="#rosetta">Same idea, new words</a><a href="#cross">Paper × paper</a><a href="#telesense">TeleSense numbers</a>
+</nav>
+<header class="top"><div class="wrap">
+  <p class="kicker">Innovation course · final study guide</p>
+  <h1>Put the theory <em>on trial.</em></h1>
+  <p class="deck">Thirteen readings. Ten cases and movies. Every pairing scored by how much of the theory the story proves, or exposes. Click a bar for the evidence.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section class="blk" id="matrix"><div class="wrap">
+  <h2>Theory × case matrix</h2>
+  <p class="lede">Rows are readings, columns are cases and movies. Bar height shows how much of the row's theory the column brings to light. Red column heads are cases, white are movies. Row and column totals show which theory and which story carry the most.</p>
+  <div class="legend" id="legend"></div>
+  <div class="tools" id="mxtools" role="group" aria-label="Matrix filters"></div>
+  <div class="mxscroll"><table class="mx" id="mx"></table></div>
+</div></section>
+<section class="blk" id="papers"><div class="wrap">
+  <h2>By paper</h2>
+  <p class="lede">The study-guide view. Each section is a reading: what it argues, its vocabulary, then how each case or movie shows it.</p>
+  <div class="tools"><button id="openall">Expand all</button><button id="closeall">Collapse all</button></div>
+  <div id="paperlist"></div>
+</div></section>
+<section class="blk" id="cases"><div class="wrap">
+  <h2>Case and movie verdicts</h2>
+  <p class="lede">What each one did right and wrong, in the course's words, with the readings that carry the argument.</p>
+  <div class="cgrid" id="caselist"></div>
+</div></section>
+<section class="blk" id="rosetta"><div class="wrap">
+  <h2>Same idea, different words</h2>
+  <p class="lede">The papers mostly agree and speak different vocabularies. Each row is one idea, with the term each paper uses for it.</p>
+  <div class="rgrid" id="rosettalist"></div>
+</div></section>
+<section class="blk" id="cross"><div class="wrap">
+  <h2>Paper × paper</h2>
+  <p class="lede">How much theory each pair of readings shares. The count is the number of shared concepts, from a list of 27 concepts tagged to each reading, so treat it as a rough guide. Click a cell to see the shared concepts and, where I wrote one, how the two connect.</p>
+  <div class="mxscroll"><table class="mx" id="xmx"></table></div>
+  <h3 style="margin:18px 0 8px;font-size:16px">Strongest pairs</h3>
+  <ol id="toppairs" style="margin:0;padding-left:20px;display:grid;gap:4px"></ol>
+</div></section>
+
+<section class="blk" id="telesense"><div class="wrap">
+  <h2>TeleSense workbench</h2>
+  <p class="lede">The case's numbers, with the unit economics worked out. Change any input. Defaults come from the case; the sales-cycle and selling-weeks assumptions are shown in the notes.</p>
+  <div class="wb">
+    <form id="wbform" class="inputs" onsubmit="return false">
+      <fieldset><legend>Product</legend>
+        <label for="i_price">Hardware price ($)</label><input id="i_price" type="number" value="3400" min="0">
+        <label for="i_sub">Software fee ($/month)</label><input id="i_sub" type="number" value="100" min="0">
+        <label for="i_hwc">Hardware cost ($)</label><input id="i_hwc" type="number" value="700" min="0">
+        <label for="i_swc">Software cost ($/month)</label><input id="i_swc" type="number" value="20" min="0">
+        <label for="i_term">Contract (months)</label><input id="i_term" type="number" value="24" min="1">
+      </fieldset>
+      <fieldset><legend>Direct sales</legend>
+        <label for="i_rep">Rep cost per year ($)</label><input id="i_rep" type="number" value="144000" min="0">
+        <label for="i_mtg">Meetings per prospect</label><input id="i_mtg" type="number" value="3" min="1" step="0.5">
+        <label for="i_close">Close rate (%)</label><input id="i_close" type="number" value="25" min="1" max="100">
+        <label for="i_mpw">Meetings per week</label><input id="i_mpw" type="number" value="6" min="1">
+        <label for="i_weeks">Selling weeks per year</label><input id="i_weeks" type="number" value="46" min="1" max="52">
+      </fieldset>
+      <fieldset><legend>Online sales</legend>
+        <label for="i_ospend">Annual online budget ($)</label><input id="i_ospend" type="number" value="63000" min="0">
+        <label for="i_ocust">Gross customers per year</label><input id="i_ocust" type="number" value="75" min="1">
+        <label for="i_ret">Return rate (%)</label><input id="i_ret" type="number" value="40" min="0" max="99">
+      </fieldset>
+    </form>
+    <div class="outs" id="wbout" aria-live="polite"></div>
+  </div>
+  <ul class="notes" id="wbnotes"></ul>
+</div></section>
+<footer>Scores and verdicts are one reader's judgment. Argue with them.</footer>
+
+<div class="sheet hide" id="sheet" role="dialog" aria-labelledby="sh_t">
+  <div class="sheet-in">
+    <button class="x" id="sh_x" aria-label="Close explanation">Close</button>
+    <div class="sh-head"><span class="pill" id="sh_pill"></span><h3 id="sh_t"></h3></div>
+    <p id="sh_txt" class="sh-txt"></p>
+    <p id="sh_meta" class="sh-meta"></p>
+  </div>
+</div>
+<script id="data" type="application/json">{
+ "papers": [
+  {
+   "id": "MB",
+   "date": "9/15",
+   "short": "Myers-Briggs",
+   "title": "Take a Myers-Briggs test (exercise)",
+   "author": "Course exercise",
+   "evidence": "B",
+   "evnote": "",
+   "gist": "Self-knowledge exercise: your preferred ways of taking in information and deciding shape how you work in a team and what you notice or miss as a founder.",
+   "vocab": [
+    [
+     "Four preference pairs",
+     "Extraversion/Introversion, Sensing/iNtuition, Thinking/Feeling, Judging/Perceiving."
+    ],
+    [
+     "Preference, not ability",
+     "A type describes what comes naturally, not what someone can or cannot do."
+    ],
+    [
+     "Complementary team",
+     "Co-founders with different preferences cover each other's blind spots, but only if they talk about the differences."
+    ],
+    [
+     "Caution",
+     "MBTI results are unstable for many people and are weak at predicting performance. Use the types as a conversation starter, not a verdict."
+    ]
+   ],
+   "tags": [
+    "People, teams and culture",
+    "Individual differences and personality",
+    "Innovation mindset"
+   ]
+  },
+  {
+   "id": "BH",
+   "date": "9/17",
+   "short": "Bhide",
+   "title": "The Questions Every Entrepreneur Must Answer",
+   "author": "Amar Bhide, HBR Nov-Dec 1996",
+   "evidence": "A",
+   "evnote": "",
+   "gist": "A three-step question hierarchy for founders: Where do I want to go (goals)? How will I get there (strategy)? Can I do it (execution)? Big-picture questions come before refinements.",
+   "vocab": [
+    [
+     "Goals → Strategy → Execution",
+     "The hierarchy. A sound strategy can survive messy management; fancy controls cannot rescue an unsound strategy."
+    ],
+    [
+     "Personal goals",
+     "Independence, a creative outlet, lifestyle, rush of growth, building an institution. They must be explicit and reconciled with the risks you will accept."
+    ],
+    [
+     "Lifestyle vs capital-gain founder",
+     "A lifestyle venture can stay small and depend on the founder. A capital-gain venture must build something that runs without the founder."
+    ],
+    [
+     "Four strategy tests",
+     "Is it well defined? Can it generate enough profit and growth? Is it sustainable? Is the growth rate right?"
+    ],
+    [
+     "Well-defined strategy",
+     "Concise, tells you what not to do. 'Leisure and entertainment' is too broad to be a strategy."
+    ],
+    [
+     "Wave rider vs wave creator",
+     "Riding an outside wave works until it crests. Creating your own wave means building several strengths, not one."
+    ],
+    [
+     "Business system vs product",
+     "A product is easy to knock off. A system of many complementary capabilities is hard to copy."
+    ],
+    [
+     "Growth-rate factors",
+     "Economies of scale, customer lock-in, competitors' growth, resource constraints, internal financing, tolerant customers, founder temperament."
+    ],
+    [
+     "Execution: three areas",
+     "Resources and relationships, organizational capabilities, the founder's own role."
+    ],
+    [
+     "'You can't coach height'",
+     "Upgrade talent rather than hoping to turn weak hires into stars."
+    ],
+    [
+     "Walk away",
+     "If the venture is unprofitable and cannot grow, change industry or leave. Waiting for the big order is usually futile."
+    ]
+   ],
+   "tags": [
+    "Goals, then strategy, then execution",
+    "Founder's role and founder-company fit",
+    "Growth rate, scaling and sustainability",
+    "Risk, portfolio and killing weak ideas",
+    "Segmentation, targeting, positioning",
+    "Unit economics (CAC, LTV, payback)",
+    "Execution and delivery (idea is not innovation)",
+    "People, teams and culture",
+    "Incremental vs radical, sustaining vs disruptive",
+    "Business model and revenue model"
+   ]
+  },
+  {
+   "id": "DNA",
+   "date": "9/22",
+   "short": "Innovator's DNA",
+   "title": "HBS Discovery Skill #5: Experimenting, plus 'Where do ideas come from' video",
+   "author": "Dyer, Gregersen, Christensen",
+   "evidence": "B",
+   "evnote": "",
+   "gist": "Innovators share five discovery skills. Associating is the cognitive one; questioning, observing, networking and experimenting are the behaviors that feed it. Most of the skill set is learned.",
+   "vocab": [
+    [
+     "Associating",
+     "Connecting questions, problems or ideas from unrelated fields."
+    ],
+    [
+     "Questioning",
+     "Posing queries that challenge common wisdom."
+    ],
+    [
+     "Observing",
+     "Watching customers, suppliers and competitors to find new ways of doing things."
+    ],
+    [
+     "Experimenting",
+     "Building interactive experiences and provoking unorthodox responses to see what insights emerge. Fail cheap, fail fast, try again."
+    ],
+    [
+     "Networking",
+     "Meeting people with different ideas and perspectives."
+    ],
+    [
+     "Learned, not only inherited",
+     "The authors report roughly a third genetics and two thirds learned skill."
+    ]
+   ],
+   "tags": [
+    "Discovery skills: associate, question, observe, network, experiment",
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture",
+    "Innovation mindset",
+    "Individual differences and personality"
+   ]
+  },
+  {
+   "id": "JTBD",
+   "date": "9/24",
+   "short": "Jobs to Be Done",
+   "title": "Know Your Customers' 'Jobs to Be Done'",
+   "author": "Christensen, Hall, Dillon, Duncan, HBR Sep 2016",
+   "evidence": "A",
+   "evnote": "",
+   "gist": "Customers do not buy products because of their demographics. They 'hire' a product to make progress in a specific circumstance. Find the job, then design around it.",
+   "vocab": [
+    [
+     "Job to be done",
+     "The progress a customer is trying to make in a given circumstance."
+    ],
+    [
+     "Hire / fire",
+     "People hire a product for a job and fire it when it does the job badly."
+    ],
+    [
+     "Correlation vs causation",
+     "Big-data profiles show who buys, not why. The circumstance is the causal driver."
+    ],
+    [
+     "Circumstance",
+     "The situation, not the customer type, explains the choice (a plane ride, March Madness)."
+    ],
+    [
+     "Struggle and anxiety",
+     "Condo buyers were held back by the meaning of giving up the family dining table, not by missing features."
+    ],
+    [
+     "Timeline interview",
+     "Ask buyers to draw how they got to the decision, then look for patterns across interviews."
+    ],
+    [
+     "Complement to disruption theory",
+     "Disruption predicts how competitors respond. JTBD tells you what customers actually want to buy."
+    ]
+   ],
+   "tags": [
+    "Jobs to be done and customer choice",
+    "Hidden needs, correlation vs causation",
+    "Human-centered: immersion, empathy, observation",
+    "Segmentation, targeting, positioning",
+    "Disruption: low-end and new-market footholds"
+   ]
+  },
+  {
+   "id": "LDK",
+   "date": "9/29",
+   "short": "Liedtka",
+   "title": "Why Design Thinking Works (plus MIT design thinking video)",
+   "author": "Jeanne Liedtka, HBR Sep-Oct 2018",
+   "evidence": "A",
+   "evnote": "",
+   "gist": "Design thinking is a 'social technology', like TQM was for manufacturing. Its structure counters human biases that block innovation, and it delivers three things: better solutions, lower risk and cost, and employee buy-in.",
+   "vocab": [
+    [
+     "Social technology",
+     "A blend of tools and insight about human nature applied to a work process."
+    ],
+    [
+     "Three outcomes",
+     "Superior solutions; lower risks and costs of change; employee buy-in."
+    ],
+    [
+     "Immersion",
+     "Live the user's experience to find hidden needs (Kingwood Trust, Pete's sofa)."
+    ],
+    [
+     "Sense making / Gallery Walk",
+     "Sort the messy qualitative data together into themes so one person's bias does not dominate."
+    ],
+    [
+     "Alignment / design criteria",
+     "Agree what an ideal solution must do before choosing ideas (Monash Health, relapse down 60%)."
+    ],
+    [
+     "Emergence",
+     "Structured co-creation with the people who will carry the idea out (Children's Health, Dallas asthma program)."
+    ],
+    [
+     "Articulation",
+     "Ask what would have to be true for an idea to work (Whiteriver kiosk idea set aside)."
+    ],
+    [
+     "Pre-experience",
+     "Rough, cheap artifacts let people feel a new idea before it exists (Kaiser bedsheets for a floor plan)."
+    ],
+    [
+     "Learning in action",
+     "Tests are experiments that also build commitment, not only fine-tuning."
+    ]
+   ],
+   "tags": [
+    "Human-centered: immersion, empathy, observation",
+    "Hidden needs, correlation vs causation",
+    "Experimenting and prototyping cheaply",
+    "Surfacing assumptions and biases",
+    "People, teams and culture",
+    "Ecosystems, co-creation and open innovation",
+    "Risk, portfolio and killing weak ideas",
+    "Process steps: discover, ideate, test"
+   ]
+  },
+  {
+   "id": "DTR",
+   "date": "10/1",
+   "short": "DT and remote work",
+   "title": "How Remote Work Changes Design Thinking",
+   "author": "Wentzel, Minet, Raff-Heinen, Garbas, MIT SMR Spring 2025 (HBSP SR0368)",
+   "evidence": "B",
+   "evnote": "",
+   "gist": "Moving design-thinking sessions online changes what the process produces. Leaders should decide which steps (ideation, customer research and so on) work better in a room and which work better virtually.",
+   "vocab": [
+    [
+     "Onsite vs virtual sessions",
+     "Replacing in-room workshops with virtual ones changes the process and the outcomes."
+    ],
+    [
+     "Match the step to the setting",
+     "Choose physical or virtual by design-thinking step (ideation, experience research, testing)."
+    ],
+    [
+     "Hands-on testing",
+     "Physical contact with testers and artifacts is often the best way to develop concepts."
+    ]
+   ],
+   "tags": [
+    "Human-centered: immersion, empathy, observation",
+    "Experimenting and prototyping cheaply",
+    "Channel, trust and in-person vs online",
+    "People, teams and culture"
+   ]
+  },
+  {
+   "id": "ACK",
+   "date": "10/6",
+   "short": "Ackermann",
+   "title": "Design thinking was supposed to fix the world. Where did it go wrong?",
+   "author": "Rebecca Ackermann, MIT Technology Review, Feb 2023",
+   "evidence": "A",
+   "evnote": "",
+   "gist": "A critique of design thinking: great at generating ideas and enthusiasm, weak at implementation, and too reliant on outside designers' empathy over insiders' expertise.",
+   "vocab": [
+    [
+     "Ideas over implementation",
+     "Workshops end before pilots scale. IDEO's Diva Centres pilot was 'prohibitively expensive' to scale."
+    ],
+    [
+     "Empathy over expertise",
+     "Short-term outsiders' empathy ignored what school staff already knew (SFUSD cafeteria vending machines needed internet the sites lacked)."
+    ],
+    [
+     "Innovation theater",
+     "Checking the boxes of the process without changing anything."
+    ],
+    [
+     "Beginner's mind",
+     "Selling 'no industry expertise' as a feature."
+    ],
+    [
+     "Short-cycle vs long-cycle evaluation",
+     "Commercial design is judged in weeks, public policy in years."
+    ],
+    [
+     "Three questions",
+     "Who have you talked to? Have you tried it out before we spend all this money? How are you telling the story?"
+    ],
+    [
+     "Make and care",
+     "The d.school shifts its language from 'empathy' to 'make' and 'care'."
+    ]
+   ],
+   "tags": [
+    "Critique: innovation theater",
+    "Execution and delivery (idea is not innovation)",
+    "Human-centered: immersion, empathy, observation",
+    "Experimenting and prototyping cheaply",
+    "Ecosystems, co-creation and open innovation",
+    "People, teams and culture",
+    "Pilot-to-scale gap"
+   ]
+  },
+  {
+   "id": "SEG",
+   "date": "10/15",
+   "short": "Segmentation (x2)",
+   "title": "Two HBSP segmentation articles",
+   "author": "HBSP 8219 and H00W3A",
+   "evidence": "B",
+   "evnote": "",
+   "gist": "Divide a market into groups that behave differently, pick the group you can win first, and position the product clearly for that group.",
+   "vocab": [
+    [
+     "STP",
+     "Segmentation, targeting, positioning."
+    ],
+    [
+     "Segmentation bases",
+     "Demographic, behavioral, needs or benefit based."
+    ],
+    [
+     "Useful segment tests",
+     "Measurable, reachable, big enough, different enough, and actionable by your team."
+    ],
+    [
+     "Beachhead / target segment",
+     "The first segment you commit to win."
+    ],
+    [
+     "Positioning",
+     "The place the product holds in the target customer's mind relative to alternatives."
+    ],
+    [
+     "Segment to a decision",
+     "Segments exist to support a specific strategic decision."
+    ]
+   ],
+   "tags": [
+    "Segmentation, targeting, positioning",
+    "Jobs to be done and customer choice",
+    "Channel, trust and in-person vs online"
+   ]
+  },
+  {
+   "id": "UE",
+   "date": "10/20",
+   "short": "Unit economics",
+   "title": "Unit Economics web lookup",
+   "author": "Course exercise (starting point: Paddle's unit economics guide)",
+   "evidence": "B",
+   "evnote": "",
+   "gist": "Money made or lost on one unit, either one product sold or one customer served. Tells you whether growth makes the business better or worse.",
+   "vocab": [
+    [
+     "BOM",
+     "Bill of materials: cost of the parts that go into one unit."
+    ],
+    [
+     "Customer lifetime",
+     "How long a customer keeps paying."
+    ],
+    [
+     "CAC",
+     "Customer acquisition cost: sales and marketing spend per new customer won."
+    ],
+    [
+     "Churn",
+     "Share of customers lost in a period."
+    ],
+    [
+     "LTV / CLV",
+     "Lifetime value: contribution margin a customer produces over their lifetime."
+    ],
+    [
+     "LTV:CAC",
+     "Value earned per dollar spent to win the customer."
+    ],
+    [
+     "Cash-flow break-even per customer",
+     "When cumulative cash from one customer covers the cost of winning them (payback period)."
+    ],
+    [
+     "Product-based vs customer-based",
+     "Per unit sold, versus per customer relationship over time."
+    ]
+   ],
+   "tags": [
+    "Unit economics (CAC, LTV, payback)",
+    "Growth rate, scaling and sustainability",
+    "Business model and revenue model",
+    "Channel, trust and in-person vs online"
+   ]
+  },
+  {
+   "id": "DIS",
+   "date": "11/12",
+   "short": "Disruptive innovation (HBR)",
+   "title": "What Is Disruptive Innovation?",
+   "author": "Christensen, Raynor, McDonald, HBR Dec 2015",
+   "evidence": "A",
+   "evnote": "",
+   "gist": "Disruption is a process. A smaller company enters at an overlooked low-end or new-market foothold, improves, and moves upmarket until mainstream customers switch. Most things called 'disruptive' are not.",
+   "vocab": [
+    [
+     "Disruption as process",
+     "Entrants win an overlooked segment, then move upmarket until mainstream customers adopt."
+    ],
+    [
+     "Low-end foothold",
+     "Incumbents overshoot what some customers need; a 'good enough' cheaper offer takes root."
+    ],
+    [
+     "New-market foothold",
+     "Turn nonconsumers into consumers."
+    ],
+    [
+     "Sustaining innovation",
+     "Makes good products better for existing customers (the fifth razor blade)."
+    ],
+    [
+     "Initially inferior",
+     "Mainstream customers wait until quality catches up before switching."
+    ],
+    [
+     "Uber test",
+     "Uber started in a well-served mainstream market, so by the theory it is not disruptive."
+    ],
+    [
+     "Label inflation",
+     "Calling any industry shake-up 'disruptive' leads to using the wrong tools."
+    ]
+   ],
+   "tags": [
+    "Disruption: low-end and new-market footholds",
+    "Incremental vs radical, sustaining vs disruptive",
+    "Segmentation, targeting, positioning",
+    "Jobs to be done and customer choice",
+    "Business model and revenue model"
+   ]
+  },
+  {
+   "id": "DIS4",
+   "date": "11/12",
+   "short": "Disruption: 4 concepts",
+   "title": "Disruptive Innovation Theory: What It Is and 4 Key Concepts",
+   "author": "Chris Larson, HBS Online blog",
+   "evidence": "A",
+   "evnote": "",
+   "gist": "A short explainer of the five-step disruption process and four ideas to keep straight.",
+   "vocab": [
+    [
+     "Not all innovation is disruption",
+     "Disruption specifically means incumbents neglecting less profitable segments."
+    ],
+    [
+     "Low-end vs new-market",
+     "Low-end targets overserved customers; new-market targets underserved ones."
+    ],
+    [
+     "Process, not product",
+     "Judge the business model's trajectory, not the launch (Netflix vs Blockbuster)."
+    ],
+    [
+     "Choose your battles",
+     "Not every new entrant is a real threat."
+    ],
+    [
+     "Pair with JTBD",
+     "Disruption plus jobs-to-be-done helps you build things customers want that incumbents leave alone."
+    ]
+   ],
+   "tags": [
+    "Disruption: low-end and new-market footholds",
+    "Jobs to be done and customer choice",
+    "Incremental vs radical, sustaining vs disruptive",
+    "Segmentation, targeting, positioning"
+   ]
+  },
+  {
+   "id": "WEF",
+   "date": "11/17",
+   "short": "WEF Top 10 Tech 2026",
+   "title": "Top 10 Emerging Technologies of 2026 (plus 'Extreme by Design' video / Deloitte Tech Trends 2025)",
+   "author": "World Economic Forum with Frontiers, June 2026",
+   "evidence": "A",
+   "evnote": "",
+   "gist": "Ten technologies chosen for novelty, development progress and potential impact, each paired with a foresight view of the desirable future it could enable. Common threads: more personal, more distributed, doing more with less.",
+   "vocab": [
+    [
+     "Emerging technology",
+     "Selected on novelty, development progress, and potential impact."
+    ],
+    [
+     "Technology foresight",
+     "Work backwards from a desirable future and test what conditions would have to hold."
+    ],
+    [
+     "Desirable future",
+     "A future defined by growth, prosperity and well-being."
+    ],
+    [
+     "Three tendencies",
+     "Personal (one patient, one context), distributed (made near where needed), and doing more with less."
+    ],
+    [
+     "The ten",
+     "Everything-to-grid energy, direct lithium extraction, passive radiative cooling, PFAS destruction, precision fermentation, exosome drug delivery, personalized mRNA cancer vaccines, quantum simulation for drug discovery, world models, lattice-based cryptography."
+    ]
+   ],
+   "tags": [
+    "Foresight and emerging technology",
+    "Incremental vs radical, sustaining vs disruptive",
+    "Ecosystems, co-creation and open innovation",
+    "Timing, waves and hype"
+   ]
+  },
+  {
+   "id": "KAH",
+   "date": "12/1",
+   "short": "Kahn",
+   "title": "Understanding Innovation",
+   "author": "Kenneth B. Kahn, Business Horizons 2018",
+   "evidence": "A",
+   "evnote": "",
+   "gist": "Innovation is three things at once: an outcome (what you want to happen), a process (how you make it happen) and a mindset (what must be ingrained in people). Treating it as only one is why it feels elusive.",
+   "vocab": [
+    [
+     "Outcome / Process / Mindset",
+     "Ends, ways and means, and state of mind. The three-part definition."
+    ],
+    [
+     "Six outcome types",
+     "Product, process, marketing, business model, supply chain, organizational."
+    ],
+    [
+     "Seven product-innovation types",
+     "Cost reduction, improvement, line extension, new market, new use, new category entry, new-to-the-world."
+    ],
+    [
+     "Product-market matrix",
+     "Market penetration, product development, market development, diversification: risk rises along that order."
+    ],
+    [
+     "Incremental to radical",
+     "A continuum, not a binary. A portfolio balances small wins and big bets."
+    ],
+    [
+     "Invention vs innovation",
+     "Ideation and invention are not innovation until the offering is delivered and used."
+    ],
+    [
+     "Discover, Develop, Deliver",
+     "The innovation cycle. Deliver feeds learning into the next round."
+    ],
+    [
+     "Stage-Gate / NPD",
+     "Structured stages with checkpoints that include killing projects."
+    ],
+    [
+     "Mindset elements",
+     "Five discovery skills, cross-functional thinking, T-shaped and pi-shaped people, design-thinking mindset, comfort with failure."
+    ],
+    [
+     "Success and failure",
+     "Failure is part of innovation; a launch success can still turn into a long-term failure."
+    ]
+   ],
+   "tags": [
+    "Outcome, process, mindset",
+    "Incremental vs radical, sustaining vs disruptive",
+    "Business model and revenue model",
+    "Execution and delivery (idea is not innovation)",
+    "Innovation mindset",
+    "Discovery skills: associate, question, observe, network, experiment",
+    "People, teams and culture",
+    "Risk, portfolio and killing weak ideas",
+    "Human-centered: immersion, empathy, observation",
+    "Experimenting and prototyping cheaply",
+    "Growth rate, scaling and sustainability"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "W",
+   "date": "9/17",
+   "kind": "movie",
+   "short": "Whiplash",
+   "title": "Whiplash (2014)",
+   "evidence": "C",
+   "evnote": "",
+   "synopsis": "A young jazz drummer at an elite conservatory is driven by an abusive bandleader who believes greatness requires being pushed past breaking.",
+   "right": [
+    "Andrew is explicit about what he wants and what he will give up (Bhide: goals, risk and sacrifice).",
+    "Relentless deliberate practice shows the 'experimenting' and iteration habit at the individual level."
+   ],
+   "wrong": [
+    "Fletcher gets compliance, not buy-in (Liedtka). Fear shuts down the questioning and failure-tolerance that Kahn lists as mindset.",
+    "Andrew gives up relationships without testing whether the goal is worth the price (Bhide: reset goals when sacrifices exceed what you are willing to risk)."
+   ]
+  },
+  {
+   "id": "F",
+   "date": "10/6",
+   "kind": "movie",
+   "short": "The Founder",
+   "title": "The Founder (2016)",
+   "evidence": "C",
+   "evnote": "",
+   "synopsis": "Ray Kroc, a milkshake-mixer salesman, finds the McDonald brothers' San Bernardino stand, franchises it nationally, and ends up taking the company and the name.",
+   "right": [
+    "Kroc grasps the real asset: a repeatable business system, not a burger (Bhide: system over product).",
+    "Revenue-model innovation: the money is in owning the real estate franchisees sit on (Kahn: business model innovation).",
+    "Speedee kitchen was prototyped cheaply by rehearsing the layout at full size (Liedtka: pre-experience)."
+   ],
+   "wrong": [
+    "The brothers and Kroc never aligned goals; the brothers wanted one great restaurant, Kroc wanted a national system (Bhide: goals first).",
+    "Weak contract and control let the 'founder' role transfer to the person who scaled (Bhide: founder's role)."
+   ]
+  },
+  {
+   "id": "I",
+   "date": "10/13",
+   "kind": "case",
+   "short": "IDEO",
+   "title": "IDEO: Human-Centered Service Design (HBS 615-022) + video",
+   "evidence": "B",
+   "evnote": "",
+   "synopsis": "How IDEO applies its design process, built for products, to services, centered on observing and prototyping with real users.",
+   "right": [
+    "Immersion, diverse teams, rapid low-fidelity prototypes (Liedtka; Innovator's DNA observing and experimenting).",
+    "T-shaped people, a point Kahn credits to IDEO's Tim Brown."
+   ],
+   "wrong": [
+    "Deliverable is often a set of recommendations; implementation falls to the client (Ackermann: ideas over implementation).",
+    "Selling 'beginner's mind' with no industry expertise can miss what insiders know."
+   ]
+  },
+  {
+   "id": "BN",
+   "date": "10/22",
+   "kind": "movie",
+   "short": "Big Night",
+   "title": "Big Night (1996)",
+   "evidence": "C",
+   "evnote": "",
+   "synopsis": "Two Italian brothers in 1950s New Jersey run a failing restaurant. The older brother, Primo, will not compromise the food; the younger, Secondo, must keep the doors open. They stake everything on one lavish dinner.",
+   "right": [
+    "Product excellence and a clear identity; the food is extraordinary.",
+    "The brothers do stay together; the closing wordless breakfast is about the relationship, not the business."
+   ],
+   "wrong": [
+    "No segment fit: customers want something familiar and Primo refuses to hear it (JTBD, segmentation, positioning).",
+    "The big bet is one all-or-nothing event, the opposite of cheap experiments (Liedtka, Innovator's DNA).",
+    "Waiting for a 'big order' from a rival's promise (Bhide: futile; strategy and goals unresolved)."
+   ]
+  },
+  {
+   "id": "T",
+   "date": "11/3",
+   "kind": "case",
+   "short": "TeleSense",
+   "title": "TeleSense: Starting the Sales Engine (D'Amore-McKim, Zafar & Gollu)",
+   "evidence": "A",
+   "evnote": "",
+   "synopsis": "A grain-silo monitoring startup must choose between a direct field-sales team and online sales. Hardware $3,400 + $100/month; direct sales take about three 2-hour meetings and close ~25%; online risks a 40% return rate.",
+   "right": [
+    "Started with direct sales to learn from customers and build case studies (Liedtka: immersion).",
+    "Focused first on individual farmers, who decide fast (segmentation: beachhead)."
+   ],
+   "wrong": [
+    "Open question, but under the case's own numbers direct sales never pays back inside the 2-year contract (see the workbench). That is the unit-economics point."
+   ]
+  },
+  {
+   "id": "D",
+   "date": "11/5",
+   "kind": "case",
+   "short": "Drinkworks",
+   "title": "Drinkworks: Home Bar by Keurig (HBSP 521010)",
+   "evidence": "B",
+   "evnote": "",
+   "synopsis": "A joint venture of Keurig Dr Pepper and AB InBev launches a pod-based home cocktail and beer machine. The case asks whether it can be a billion-dollar opportunity.",
+   "right": [
+    "Combined two incumbents' strengths and tested in a limited St. Louis pilot first.",
+    "Razor and razor-blade model: machine plus recurring pods."
+   ],
+   "wrong": [
+    "Repeated the pattern of Keurig Kold: expensive machine, expensive pods, and a use occasion that is less frequent than morning coffee.",
+    "Product-first thinking; the job and the non-consumption market were not proven before scale (JTBD, DIS)."
+   ]
+  },
+  {
+   "id": "P",
+   "date": "11/10",
+   "kind": "case",
+   "short": "PINC",
+   "title": "PINC's Dilemma: Identifying the White Space (W42560, Zafar & Gollu)",
+   "evidence": "B",
+   "evnote": "",
+   "synopsis": "PINC Solutions must pick which of four potential markets to enter first.",
+   "right": [
+    "Recognizes that limited resources force a choice."
+   ],
+   "wrong": [
+    "Risk of spreading thin: four attractive markets at once is too many for a startup with limited resources (Bhide: tackle one or two at a time)."
+   ]
+  },
+  {
+   "id": "BB",
+   "date": "11/10",
+   "kind": "movie",
+   "short": "BlackBerry",
+   "title": "BlackBerry (2023)",
+   "evidence": "C",
+   "evnote": "",
+   "synopsis": "Engineers Mike Lazaridis and Doug Fregin build the first successful smartphone; deal-maker Jim Balsillie joins as co-CEO; the iPhone arrives and the company collapses.",
+   "right": [
+    "Strong technical differentiator (reliable email, efficiency on carrier networks) and a deal-maker to commercialize it (Bhide: complementary capabilities).",
+    "Carrier relationships as a distribution channel."
+   ],
+   "wrong": [
+    "Kept defining the job as email on a keyboard after customers' job changed (JTBD).",
+    "Engineering conviction treated as a market fact (Liedtka: trapped in own expertise).",
+    "A success at launch that turned into long-term failure (Kahn)."
+   ]
+  },
+  {
+   "id": "C",
+   "date": "11/19",
+   "kind": "case",
+   "short": "Chez Panisse",
+   "title": "Chez Panisse: Building an Open Innovation Ecosystem (HBSP B5806, Chesbrough, Kim, Agogino)",
+   "evidence": "B",
+   "evnote": "",
+   "synopsis": "How Alice Waters' Berkeley restaurant became the center of a local-to-global ecosystem of suppliers, alumni chefs and food writers over four decades.",
+   "right": [
+    "Open-innovation ecosystem with suppliers, alumni and writers as co-creators.",
+    "Goals and strategy fit: growth through influence rather than replication."
+   ],
+   "wrong": [
+    "Scaling the restaurant itself is deliberately limited; the model depends on one founder's vision."
+   ]
+  },
+  {
+   "id": "S",
+   "date": "12/1",
+   "kind": "movie",
+   "short": "Startup.com",
+   "title": "Startup.com (2001)",
+   "evidence": "C",
+   "evnote": "",
+   "synopsis": "Documentary about govWorks.com, a dot-com that lets citizens pay parking tickets and other government fees online. It raises large venture funding, grows fast, and collapses; the two founders' friendship strains throughout.",
+   "right": [
+    "Bold vision and ability to raise capital quickly (Bhide: Sun's 'Moon or Bust' strategy attracts resources).",
+    "First-mover logic: pick a large underserved area."
+   ],
+   "wrong": [
+    "Grew faster than revenue could support (Bhide: growth rate, internal financing).",
+    "Mistook a hot wave for a durable strategy (Bhide: wave rider).",
+    "Hard-to-sell customer (municipalities) with long sales cycles (TeleSense-style channel and CAC issue).",
+    "Founder relationship and roles broke under stress (Bhide; Myers-Briggs)."
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "p": "MB",
+   "c": "W",
+   "s": 2,
+   "t": "Two intense, very different personalities. Fletcher uses one style (pressure) on everyone; Andrew is driven and perfectionist. The film shows what happens when **type preference** is treated as a license rather than a trait to manage."
+  },
+  {
+   "p": "MB",
+   "c": "F",
+   "s": 2,
+   "t": "Kroc (relentless, outgoing, opportunistic) and the brothers (careful, quality-first, risk-averse) are a textbook **complementary pair** that never talked about their differences or shared goals."
+  },
+  {
+   "p": "MB",
+   "c": "I",
+   "s": 1,
+   "t": "Kahn credits IDEO with building **T-shaped**, cross-disciplinary teams. Mixing personalities on purpose is part of the culture."
+  },
+  {
+   "p": "MB",
+   "c": "BN",
+   "s": 3,
+   "t": "Primo (artist, intuitive, principled) and Secondo (practical, worried about the bank). Complementary strengths, but they avoid the conversation until the breakfast scene."
+  },
+  {
+   "p": "MB",
+   "c": "BB",
+   "s": 2,
+   "t": "Lazaridis (engineer, perfectionist) vs Balsillie (aggressive deal-maker), with Fregin as the buffer. **Co-CEO** friction is a type clash that shaped decisions."
+  },
+  {
+   "p": "MB",
+   "c": "S",
+   "s": 2,
+   "t": "The two founders are an extravert dealmaker and a more inward product and operations partner; stress reveals differences they had not discussed."
+  },
+  {
+   "p": "BH",
+   "c": "W",
+   "s": 2,
+   "t": "Andrew is explicit about his goal. Bhide's question 'Can I accept those **risks and sacrifices**?' fits, but no one tests it; Fletcher imposes the goal."
+  },
+  {
+   "p": "BH",
+   "c": "F",
+   "s": 3,
+   "t": "Goals mismatch: the brothers want one great restaurant, Kroc wants a national system. Kroc wins on **strategy** (a replicable business system plus real estate) and takes the **founder's role**. Bhide: a system is much harder to copy than a product."
+  },
+  {
+   "p": "BH",
+   "c": "I",
+   "s": 1,
+   "t": "IDEO sells a process and a 'beginner's mind', not a niche. Contrast with Bhide's **well-defined strategy**: say what you will not do."
+  },
+  {
+   "p": "BH",
+   "c": "BN",
+   "s": 3,
+   "t": "Goals are unresolved (art vs survival). Strategy is not **well defined** (neither authentic nor mainstream). Hoping the 'big order' arrives is exactly what Bhide calls futile; his alternative is to change course or walk away."
+  },
+  {
+   "p": "BH",
+   "c": "T",
+   "s": 3,
+   "t": "Channel choice is an **execution** question: resources, organization, founder's role. **Growth rate** factors apply directly: slow direct sales cap growth, and 'tolerant customers' do not describe farmers facing a 40% return risk."
+  },
+  {
+   "p": "BH",
+   "c": "D",
+   "s": 2,
+   "t": "Run Bhide's tests: does the **premium** justify the extra cost, and is the strategy **sustainable**? Keurig Kold already failed once. (A corporate JV, so goals and founder-role questions fit less.)"
+  },
+  {
+   "p": "BH",
+   "c": "P",
+   "s": 3,
+   "t": "'A strategy so broad it permits anything is no strategy.' Four attractive markets, limited resources, so pick one or two."
+  },
+  {
+   "p": "BH",
+   "c": "BB",
+   "s": 2,
+   "t": "**Wave rider**: BlackBerry rode the enterprise email wave and did not build the next one. Bhide: anticipate saturation and 'the next wave'."
+  },
+  {
+   "p": "BH",
+   "c": "C",
+   "s": 2,
+   "t": "Waters' **personal goals** drive the business (influence, values) and she declines to replicate. A clear case of goals set first, then a strategy that fits them."
+  },
+  {
+   "p": "BH",
+   "c": "S",
+   "s": 3,
+   "t": "Textbook: **growth rate** too fast for **internal financing**, a hot **wave** (dot-com), founder roles and friendship strained, and the question of when to walk away."
+  },
+  {
+   "p": "DNA",
+   "c": "W",
+   "s": 1,
+   "t": "Contrast. Andrew practices **execution** of a fixed score; the five discovery skills are about finding new ideas. Perfection is not discovery."
+  },
+  {
+   "p": "DNA",
+   "c": "F",
+   "s": 2,
+   "t": "Kroc **observes** the San Bernardino stand's throughput and **associates** it with national franchising; the brothers **experiment** with the kitchen layout."
+  },
+  {
+   "p": "DNA",
+   "c": "I",
+   "s": 3,
+   "t": "The five skills in one firm: **observing** users, **experimenting** with rapid prototypes, **networking** across disciplines, **questioning** the brief ('How might we...')."
+  },
+  {
+   "p": "DNA",
+   "c": "BN",
+   "s": 1,
+   "t": "Secondo **observes** what diners ask for; Primo will not **question** his assumptions or **experiment**."
+  },
+  {
+   "p": "DNA",
+   "c": "T",
+   "s": 2,
+   "t": "Early direct sales were **observing** and **experimenting** with the market; case studies and videos came out of it."
+  },
+  {
+   "p": "DNA",
+   "c": "D",
+   "s": 1,
+   "t": "The limited pilot is an **experiment**. The risk is not learning from the previous one (Keurig Kold)."
+  },
+  {
+   "p": "DNA",
+   "c": "P",
+   "s": 1,
+   "t": "Choosing among four markets is best done with cheap **experiments** per market."
+  },
+  {
+   "p": "DNA",
+   "c": "BB",
+   "s": 2,
+   "t": "Early success came from **observing** a real need. Later the company stopped **questioning** its own assumptions while Balsillie **networked** with carriers."
+  },
+  {
+   "p": "DNA",
+   "c": "C",
+   "s": 3,
+   "t": "Waters **associates** French provincial cooking with Berkeley counterculture, **networks** with farmers and alumni chefs, and **observes** what is in season."
+  },
+  {
+   "p": "DNA",
+   "c": "S",
+   "s": 1,
+   "t": "Associating government services with the web is the bold idea; the film shows less **questioning** of whether municipal buyers were ready."
+  },
+  {
+   "p": "JTBD",
+   "c": "W",
+   "s": 2,
+   "t": "Andrew's job is not 'learn drums', it is 'become great and be remembered'. He hires a teacher for that job, and the harm comes from not asking whether Fletcher's method does the job."
+  },
+  {
+   "p": "JTBD",
+   "c": "F",
+   "s": 3,
+   "t": "Diners hire a fast, consistent, family-friendly meal in a car culture, not a burger. Franchisees hire the system for a different job: **own a respectable local business**."
+  },
+  {
+   "p": "JTBD",
+   "c": "I",
+   "s": 3,
+   "t": "Human-centered design finds the job by **observing circumstance**. Moesta's timeline interviews and IDEO's journey mapping are cousins."
+  },
+  {
+   "p": "JTBD",
+   "c": "BN",
+   "s": 3,
+   "t": "What job does an American diner hire an Italian restaurant for? A familiar, comforting meal. Primo's **struggle**: he does not accept the job (the side-of-spaghetti scene)."
+  },
+  {
+   "p": "JTBD",
+   "c": "T",
+   "s": 2,
+   "t": "The farmer's job is not 'monitor silo', it is 'avoid spoilage and stop worrying about the crop'. Buyers differ: individual farmers, co-ops and 8,000 off-farm facilities each hire for a different job."
+  },
+  {
+   "p": "JTBD",
+   "c": "D",
+   "s": 3,
+   "t": "Job is 'bar-quality drink at home without effort' for an occasional use. Compare with Keurig coffee, hired daily. **Competition** is a bar, a shaker, a canned cocktail."
+  },
+  {
+   "p": "JTBD",
+   "c": "P",
+   "s": 2,
+   "t": "Choosing the white space means choosing which unsolved job to serve first."
+  },
+  {
+   "p": "JTBD",
+   "c": "BB",
+   "s": 3,
+   "t": "The job shifted from 'mobile email' to 'pocket computer'. BlackBerry kept **firing** its own product in customers' minds while insisting on the keyboard."
+  },
+  {
+   "p": "JTBD",
+   "c": "C",
+   "s": 2,
+   "t": "Diners hire the restaurant for meaning and provenance, not only food. The **emotional** job explains the premium."
+  },
+  {
+   "p": "JTBD",
+   "c": "S",
+   "s": 2,
+   "t": "Citizens' job: pay a ticket without a line. City officials' job: avoid a risky procurement. The film shows the second job was not met."
+  },
+  {
+   "p": "LDK",
+   "c": "W",
+   "s": 1,
+   "t": "Outcome 'employee buy-in' comes from involvement. Fletcher gets compliance, not buy-in."
+  },
+  {
+   "p": "LDK",
+   "c": "F",
+   "s": 3,
+   "t": "The brothers rehearse the Speedee kitchen layout at full size before building. That is **pre-experience** with a cheap artifact, like Kaiser's bedsheets."
+  },
+  {
+   "p": "LDK",
+   "c": "I",
+   "s": 3,
+   "t": "The source of the vocabulary: **immersion**, **sense making**, **alignment**, **emergence**, **articulation**, **pre-experience**. IDEO is what Liedtka's process looks like in practice."
+  },
+  {
+   "p": "LDK",
+   "c": "BN",
+   "s": 2,
+   "t": "No **immersion**: Primo does not take in customer feedback. The big dinner is one expensive, high-fidelity test, not a series of **cheap experiments**."
+  },
+  {
+   "p": "LDK",
+   "c": "T",
+   "s": 2,
+   "t": "Use **articulation**: what would have to be true for online sales? Farmers can self-install, trust a purchase without a demo, and returns stay low. Direct sales are the immersion."
+  },
+  {
+   "p": "LDK",
+   "c": "D",
+   "s": 2,
+   "t": "Machine built in full before cheap **pre-experience** of the use occasion; the St. Louis pilot is the real test, late and costly."
+  },
+  {
+   "p": "LDK",
+   "c": "P",
+   "s": 1,
+   "t": "Surface the assumptions behind each of the four markets (**articulation**)."
+  },
+  {
+   "p": "LDK",
+   "c": "BB",
+   "s": 3,
+   "t": "Row 1 of Liedtka's table: innovators **trapped in their own expertise**. Engineering conviction became a belief about what customers want."
+  },
+  {
+   "p": "LDK",
+   "c": "C",
+   "s": 2,
+   "t": "**Emergence**: co-creation with suppliers and alumni is similar to Children's Health inviting community partners into the design."
+  },
+  {
+   "p": "LDK",
+   "c": "S",
+   "s": 2,
+   "t": "**Alignment** among founders and with customers was missing, and no **immersion** with municipal buyers."
+  },
+  {
+   "p": "DTR",
+   "c": "I",
+   "s": 2,
+   "t": "IDEO's studio-based, physical-prototype culture is what remote work changes. Which steps still need the room is the question."
+  },
+  {
+   "p": "DTR",
+   "c": "T",
+   "s": 2,
+   "t": "Same trade-off in sales: in-person trust vs virtual reach. TeleSense's **online vs direct** is design-thinking's **virtual vs onsite**."
+  },
+  {
+   "p": "ACK",
+   "c": "F",
+   "s": 1,
+   "t": "Contrast: Kroc is all implementation and scale, no workshop. Shows what Ackermann says design thinking skips."
+  },
+  {
+   "p": "ACK",
+   "c": "I",
+   "s": 3,
+   "t": "The article is mostly about IDEO's work: SFUSD cafeterias (10 recommendations, few adopted as designed) and the Diva Centres pilot that was too expensive to scale."
+  },
+  {
+   "p": "ACK",
+   "c": "T",
+   "s": 1,
+   "t": "A pilot that works is not the same as a scalable channel; sales cost per customer is the TeleSense version of the Diva Centres lesson."
+  },
+  {
+   "p": "ACK",
+   "c": "D",
+   "s": 2,
+   "t": "A pilot (St. Louis) that works is not a business. Drinkworks is the **pilot trap** in a commercial setting."
+  },
+  {
+   "p": "ACK",
+   "c": "C",
+   "s": 3,
+   "t": "The article quotes the Edible Schoolyard Project, Waters' program, saying IDEO's workshop ideas were not grounded in schools. Compare four decades of slow ecosystem work."
+  },
+  {
+   "p": "ACK",
+   "c": "S",
+   "s": 1,
+   "t": "A compelling product idea fell on **execution**; a startup version of 'ideas over implementation'."
+  },
+  {
+   "p": "SEG",
+   "c": "F",
+   "s": 2,
+   "t": "Target: families and car-culture buyers who want speed and consistency, not the drive-in teens. **Positioning**: clean, fast, family-friendly."
+  },
+  {
+   "p": "SEG",
+   "c": "BN",
+   "s": 3,
+   "t": "Mis-targeted: the **target segment** wanted Americanized food. Primo's **positioning** (authentic) fits a different, smaller segment."
+  },
+  {
+   "p": "SEG",
+   "c": "T",
+   "s": 3,
+   "t": "The case segments itself: individual farmers (fast decisions, 2 bins) vs 8,000 off-farm facilities (5-8 bins of 100-200k bushels). Initial focus on farmers is the **beachhead** choice."
+  },
+  {
+   "p": "SEG",
+   "c": "D",
+   "s": 2,
+   "t": "Cocktail enthusiasts, beer drinkers or Keurig households? Price positioning vs Bartesian ($299 machine, cheaper pods per press coverage)."
+  },
+  {
+   "p": "SEG",
+   "c": "P",
+   "s": 3,
+   "t": "Core task: choose one of four markets as the **target segment**."
+  },
+  {
+   "p": "SEG",
+   "c": "BB",
+   "s": 2,
+   "t": "Enterprise and government users were the core **segment**; the consumer segment arrived with the iPhone era."
+  },
+  {
+   "p": "SEG",
+   "c": "C",
+   "s": 2,
+   "t": "**Positioning** on provenance and seasonality for diners who value it; a niche that pays a premium."
+  },
+  {
+   "p": "SEG",
+   "c": "S",
+   "s": 2,
+   "t": "Targeted municipalities and, through them, citizens. Two-sided choice of **target**."
+  },
+  {
+   "p": "UE",
+   "c": "F",
+   "s": 3,
+   "t": "The brothers' royalty was small; Kroc's economics were **real estate** leased to franchisees. BOM side: powdered shake mix instead of ice cream machines cut cost."
+  },
+  {
+   "p": "UE",
+   "c": "BN",
+   "s": 2,
+   "t": "Restaurant **unit economics**: fixed costs vs covers per night. The film makes it a one-night gamble on cash."
+  },
+  {
+   "p": "UE",
+   "c": "T",
+   "s": 3,
+   "t": "See the workbench below. Under the case's numbers the direct **CAC** is above two-year **gross profit**; online **CAC** is much lower even after the 40% return risk."
+  },
+  {
+   "p": "UE",
+   "c": "D",
+   "s": 3,
+   "t": "Machine $299 to $399 plus pods ($3.99 cocktail, $2.25 beer). The pod is the recurring **LTV** driver, but only if usage frequency is high enough."
+  },
+  {
+   "p": "UE",
+   "c": "P",
+   "s": 1,
+   "t": "Market size and **CAC** per candidate market."
+  },
+  {
+   "p": "UE",
+   "c": "BB",
+   "s": 2,
+   "t": "Hardware plus recurring carrier and service revenue per user; the film shows the deal that made BlackBerry's economics work."
+  },
+  {
+   "p": "UE",
+   "c": "C",
+   "s": 1,
+   "t": "Premium prices for sourced ingredients; margin depends on ecosystem partners."
+  },
+  {
+   "p": "UE",
+   "c": "S",
+   "s": 3,
+   "t": "**Burn rate** versus revenue per transaction: spending ran ahead of any plausible **LTV:CAC**."
+  },
+  {
+   "p": "DIS",
+   "c": "F",
+   "s": 2,
+   "t": "A debate: speed and low price against sit-down restaurants and drive-ins has a **low-end** flavor, but quality was not 'inferior'. Use the paper's tests."
+  },
+  {
+   "p": "DIS",
+   "c": "T",
+   "s": 2,
+   "t": "**New-market foothold**: farmers who do not monitor silos today are **nonconsumers**, and 'good enough' beats nothing."
+  },
+  {
+   "p": "DIS",
+   "c": "D",
+   "s": 2,
+   "t": "Disruptive or sustaining? Not at the low end (premium pods). Possibly a **new market** of people who do not mix cocktails. Test it with the paper's two footholds."
+  },
+  {
+   "p": "DIS",
+   "c": "P",
+   "s": 1,
+   "t": "Which of the four markets offers a **low-end** or **new-market** foothold."
+  },
+  {
+   "p": "DIS",
+   "c": "BB",
+   "s": 3,
+   "t": "Apply the **foothold** and **initially inferior** tests to the iPhone: it did not start at the low end and was not inferior, so it fits **sustaining** or a different category better than classic disruption. That does not soften BlackBerry's collapse; it sharpens which theory explains it (JTBD)."
+  },
+  {
+   "p": "DIS",
+   "c": "S",
+   "s": 2,
+   "t": "**Label inflation** in the dot-com years: 'disruptive' used for any online version of an offline business."
+  },
+  {
+   "p": "DIS4",
+   "c": "F",
+   "s": 1,
+   "t": "'Not all innovation is disruption': a successful new format is not automatically disruptive."
+  },
+  {
+   "p": "DIS4",
+   "c": "T",
+   "s": 1,
+   "t": "Underserved customers point to **new-market** disruption."
+  },
+  {
+   "p": "DIS4",
+   "c": "D",
+   "s": 1,
+   "t": "A reminder to test whether the entrant targets under- or over-served customers."
+  },
+  {
+   "p": "DIS4",
+   "c": "BB",
+   "s": 3,
+   "t": "**Choose your battles**: an incumbent must decide which entrant is a real threat. And disruption as a **process**: judge the trajectory of the business model, not the launch (the Netflix vs Blockbuster example)."
+  },
+  {
+   "p": "DIS4",
+   "c": "S",
+   "s": 1,
+   "t": "Not every online start-up in 2000 was disruptive."
+  },
+  {
+   "p": "WEF",
+   "c": "I",
+   "s": 1,
+   "t": "Foresight works backwards from a **desirable future**, like design thinking's 'What if?' step."
+  },
+  {
+   "p": "WEF",
+   "c": "T",
+   "s": 1,
+   "t": "The WEF theme 'doing more with less' and sensing-led resilience is the same direction as silo monitoring."
+  },
+  {
+   "p": "WEF",
+   "c": "BB",
+   "s": 2,
+   "t": "**Technology foresight** is the discipline BlackBerry lacked: scan the landscape for the shift, test what would have to be true."
+  },
+  {
+   "p": "WEF",
+   "c": "C",
+   "s": 2,
+   "t": "WEF's **distributed** tendency (food, energy made near where needed) rhymes with a local, ecosystem-based food model; precision fermentation is the contrasting path."
+  },
+  {
+   "p": "WEF",
+   "c": "S",
+   "s": 1,
+   "t": "WEF screens on 'development progress' as well as novelty, which is the dot-com filter: hype is not readiness."
+  },
+  {
+   "p": "KAH",
+   "c": "W",
+   "s": 2,
+   "t": "**Mindset** test: 'unhindered by failure' and 'open to learning' are absent in Fletcher's studio."
+  },
+  {
+   "p": "KAH",
+   "c": "F",
+   "s": 3,
+   "t": "Five outcome types at once: **business model** (real estate), **process** (Speedee), **supply chain** (shake mix), **organization** (franchise network). Kroc is the **Deliver** phase; the brothers did the invention."
+  },
+  {
+   "p": "KAH",
+   "c": "I",
+   "s": 3,
+   "t": "**Mindset** (T-shaped, design thinking), **process** (Discover, Develop, Deliver), and **organization** (culture). Ackermann's critique is that Deliver is missing."
+  },
+  {
+   "p": "KAH",
+   "c": "BN",
+   "s": 2,
+   "t": "Primo rejects even **incremental** change; on Kahn's continuum he is at the very conservative end, and the market punishes him."
+  },
+  {
+   "p": "KAH",
+   "c": "T",
+   "s": 3,
+   "t": "**Outcome**: product plus subscription **revenue model**. **Process**: channel as part of the innovation process. **Market development** strategy: same product, new buyers (farmers to facilities)."
+  },
+  {
+   "p": "KAH",
+   "c": "D",
+   "s": 3,
+   "t": "**Diversification** (new market plus new technology) is the riskiest cell of the product-market matrix; Kahn's portfolio idea and 'failure is part of innovation' both apply."
+  },
+  {
+   "p": "KAH",
+   "c": "P",
+   "s": 2,
+   "t": "Four markets map to the product-market matrix: choose among **market development** and **diversification**."
+  },
+  {
+   "p": "KAH",
+   "c": "BB",
+   "s": 3,
+   "t": "Kahn: 'a success when introduced and a failure over a longer period' is BlackBerry. Also **mindset**: an engineering-led culture and an unbalanced **outcome / process / mindset**."
+  },
+  {
+   "p": "KAH",
+   "c": "C",
+   "s": 3,
+   "t": "**Enterprise model innovation** (the ecosystem of suppliers and alumni), **marketing innovation** (naming suppliers on the menu), and **organizational** culture."
+  },
+  {
+   "p": "KAH",
+   "c": "S",
+   "s": 3,
+   "t": "**Innovation is more than ideas**: without the **Deliver** phase, no innovation. govWorks is an execution failure of a compelling outcome."
+  }
+ ],
+ "cross": [
+  {
+   "a": "MB",
+   "b": "BH",
+   "n": 1,
+   "j": 0.08,
+   "shared": [
+    "People, teams and culture"
+   ],
+   "note": "Bhide asks whether the founder can execute and what the founder's role is. Personality affects which roles fit."
+  },
+  {
+   "a": "MB",
+   "b": "DNA",
+   "n": 3,
+   "j": 0.5,
+   "shared": [
+    "Individual differences and personality",
+    "Innovation mindset",
+    "People, teams and culture"
+   ],
+   "note": "Dyer et al. say the skills are learned, not fixed; MBTI describes preferences. Together: your type shows which discovery skill is least natural."
+  },
+  {
+   "a": "MB",
+   "b": "JTBD",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "LDK",
+   "n": 1,
+   "j": 0.1,
+   "shared": [
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "DTR",
+   "n": 1,
+   "j": 0.17,
+   "shared": [
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "ACK",
+   "n": 1,
+   "j": 0.11,
+   "shared": [
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "SEG",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "UE",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "DIS",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "DIS4",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "WEF",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "MB",
+   "b": "KAH",
+   "n": 2,
+   "j": 0.17,
+   "shared": [
+    "Innovation mindset",
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "DNA",
+   "n": 1,
+   "j": 0.07,
+   "shared": [
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "JTBD",
+   "n": 1,
+   "j": 0.07,
+   "shared": [
+    "Segmentation, targeting, positioning"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "LDK",
+   "n": 2,
+   "j": 0.12,
+   "shared": [
+    "People, teams and culture",
+    "Risk, portfolio and killing weak ideas"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "DTR",
+   "n": 1,
+   "j": 0.08,
+   "shared": [
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "ACK",
+   "n": 2,
+   "j": 0.13,
+   "shared": [
+    "Execution and delivery (idea is not innovation)",
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "SEG",
+   "n": 1,
+   "j": 0.08,
+   "shared": [
+    "Segmentation, targeting, positioning"
+   ],
+   "note": "Bhide: choose a niche big enough to build a sustainable company but not so big that it attracts giants. That is a segmentation and targeting decision."
+  },
+  {
+   "a": "BH",
+   "b": "UE",
+   "n": 3,
+   "j": 0.27,
+   "shared": [
+    "Business model and revenue model",
+    "Growth rate, scaling and sustainability",
+    "Unit economics (CAC, LTV, payback)"
+   ],
+   "note": "Bhide asks whether a strategy can produce enough profit and growth; unit economics is how you check. His 'premium must justify the extra cost' is a margin question, and the sustainable-growth formula is a cash question."
+  },
+  {
+   "a": "BH",
+   "b": "DIS",
+   "n": 3,
+   "j": 0.25,
+   "shared": [
+    "Business model and revenue model",
+    "Incremental vs radical, sustaining vs disruptive",
+    "Segmentation, targeting, positioning"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "DIS4",
+   "n": 2,
+   "j": 0.17,
+   "shared": [
+    "Incremental vs radical, sustaining vs disruptive",
+    "Segmentation, targeting, positioning"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "WEF",
+   "n": 1,
+   "j": 0.08,
+   "shared": [
+    "Incremental vs radical, sustaining vs disruptive"
+   ],
+   "note": null
+  },
+  {
+   "a": "BH",
+   "b": "KAH",
+   "n": 6,
+   "j": 0.4,
+   "shared": [
+    "Business model and revenue model",
+    "Execution and delivery (idea is not innovation)",
+    "Growth rate, scaling and sustainability",
+    "Incremental vs radical, sustaining vs disruptive",
+    "People, teams and culture",
+    "Risk, portfolio and killing weak ideas"
+   ],
+   "note": "Bhide's wave rider vs wave creator, and business system vs product, line up with Kahn's incremental vs radical and with business model innovation."
+  },
+  {
+   "a": "DNA",
+   "b": "JTBD",
+   "n": 1,
+   "j": 0.1,
+   "shared": [
+    "Human-centered: immersion, empathy, observation"
+   ],
+   "note": null
+  },
+  {
+   "a": "DNA",
+   "b": "LDK",
+   "n": 3,
+   "j": 0.27,
+   "shared": [
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture"
+   ],
+   "note": "Observing and experimenting in Dyer et al. map to immersion and pre-experience in Liedtka. Questioning maps to articulation."
+  },
+  {
+   "a": "DNA",
+   "b": "DTR",
+   "n": 3,
+   "j": 0.43,
+   "shared": [
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "DNA",
+   "b": "ACK",
+   "n": 3,
+   "j": 0.3,
+   "shared": [
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "DNA",
+   "b": "SEG",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "DNA",
+   "b": "UE",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "DNA",
+   "b": "DIS",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "DNA",
+   "b": "DIS4",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "DNA",
+   "b": "WEF",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "DNA",
+   "b": "KAH",
+   "n": 5,
+   "j": 0.42,
+   "shared": [
+    "Discovery skills: associate, question, observe, network, experiment",
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "Innovation mindset",
+    "People, teams and culture"
+   ],
+   "note": "Kahn's mindset section lists the five discovery skills directly (associating, questioning, observing, experimenting, networking)."
+  },
+  {
+   "a": "JTBD",
+   "b": "LDK",
+   "n": 2,
+   "j": 0.18,
+   "shared": [
+    "Hidden needs, correlation vs causation",
+    "Human-centered: immersion, empathy, observation"
+   ],
+   "note": "Same insight, different words. JTBD: find the causal circumstance. Liedtka: immersion to reach needs people have not articulated. Both warn that data about customer profiles misses it."
+  },
+  {
+   "a": "JTBD",
+   "b": "DTR",
+   "n": 1,
+   "j": 0.12,
+   "shared": [
+    "Human-centered: immersion, empathy, observation"
+   ],
+   "note": null
+  },
+  {
+   "a": "JTBD",
+   "b": "ACK",
+   "n": 1,
+   "j": 0.09,
+   "shared": [
+    "Human-centered: immersion, empathy, observation"
+   ],
+   "note": null
+  },
+  {
+   "a": "JTBD",
+   "b": "SEG",
+   "n": 2,
+   "j": 0.33,
+   "shared": [
+    "Jobs to be done and customer choice",
+    "Segmentation, targeting, positioning"
+   ],
+   "note": "JTBD argues demographics do not explain choice; circumstances do. That changes the segmentation basis from who to why."
+  },
+  {
+   "a": "JTBD",
+   "b": "UE",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "JTBD",
+   "b": "DIS",
+   "n": 3,
+   "j": 0.43,
+   "shared": [
+    "Disruption: low-end and new-market footholds",
+    "Jobs to be done and customer choice",
+    "Segmentation, targeting, positioning"
+   ],
+   "note": "Christensen says JTBD was built as a complement to disruption theory. Disruption predicts how competitors respond; JTBD explains what customers want to buy. Use both: the 'overshot' and 'nonconsumer' customers of disruption are people whose job is badly served."
+  },
+  {
+   "a": "JTBD",
+   "b": "DIS4",
+   "n": 3,
+   "j": 0.5,
+   "shared": [
+    "Disruption: low-end and new-market footholds",
+    "Jobs to be done and customer choice",
+    "Segmentation, targeting, positioning"
+   ],
+   "note": "The HBS Online explainer ends by pairing the two theories: disruption for spotting threats and openings, JTBD for building what customers will hire."
+  },
+  {
+   "a": "JTBD",
+   "b": "WEF",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "JTBD",
+   "b": "KAH",
+   "n": 1,
+   "j": 0.07,
+   "shared": [
+    "Human-centered: immersion, empathy, observation"
+   ],
+   "note": null
+  },
+  {
+   "a": "LDK",
+   "b": "DTR",
+   "n": 3,
+   "j": 0.33,
+   "shared": [
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture"
+   ],
+   "note": "The remote-work paper asks which design-thinking steps survive being virtual. Liedtka's steps (immersion, gallery walk, pre-experience) are the ones with a physical component."
+  },
+  {
+   "a": "LDK",
+   "b": "ACK",
+   "n": 4,
+   "j": 0.36,
+   "shared": [
+    "Ecosystems, co-creation and open innovation",
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture"
+   ],
+   "note": "Liedtka argues design thinking works; Ackermann shows where it fails. Read as a pair: the same steps (empathy, ideate, prototype) that overcome bias also end early, before implementation."
+  },
+  {
+   "a": "LDK",
+   "b": "SEG",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "LDK",
+   "b": "UE",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "LDK",
+   "b": "DIS",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "LDK",
+   "b": "DIS4",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "LDK",
+   "b": "WEF",
+   "n": 1,
+   "j": 0.09,
+   "shared": [
+    "Ecosystems, co-creation and open innovation"
+   ],
+   "note": null
+  },
+  {
+   "a": "LDK",
+   "b": "KAH",
+   "n": 4,
+   "j": 0.27,
+   "shared": [
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture",
+    "Risk, portfolio and killing weak ideas"
+   ],
+   "note": "Kahn lists design thinking as part of the mindset; Liedtka supplies the process detail. Kahn's 'Deliver' phase is what Ackermann says design thinking leaves out."
+  },
+  {
+   "a": "DTR",
+   "b": "ACK",
+   "n": 3,
+   "j": 0.38,
+   "shared": [
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "DTR",
+   "b": "SEG",
+   "n": 1,
+   "j": 0.17,
+   "shared": [
+    "Channel, trust and in-person vs online"
+   ],
+   "note": null
+  },
+  {
+   "a": "DTR",
+   "b": "UE",
+   "n": 1,
+   "j": 0.14,
+   "shared": [
+    "Channel, trust and in-person vs online"
+   ],
+   "note": null
+  },
+  {
+   "a": "DTR",
+   "b": "DIS",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "DTR",
+   "b": "DIS4",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "DTR",
+   "b": "WEF",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "DTR",
+   "b": "KAH",
+   "n": 3,
+   "j": 0.25,
+   "shared": [
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture"
+   ],
+   "note": null
+  },
+  {
+   "a": "ACK",
+   "b": "SEG",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "ACK",
+   "b": "UE",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "ACK",
+   "b": "DIS",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "ACK",
+   "b": "DIS4",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "ACK",
+   "b": "WEF",
+   "n": 1,
+   "j": 0.1,
+   "shared": [
+    "Ecosystems, co-creation and open innovation"
+   ],
+   "note": null
+  },
+  {
+   "a": "ACK",
+   "b": "KAH",
+   "n": 4,
+   "j": 0.29,
+   "shared": [
+    "Execution and delivery (idea is not innovation)",
+    "Experimenting and prototyping cheaply",
+    "Human-centered: immersion, empathy, observation",
+    "People, teams and culture"
+   ],
+   "note": "Kahn: no Deliver phase, no innovation. Ackermann: IDEO-style workshops often stop before Deliver."
+  },
+  {
+   "a": "SEG",
+   "b": "UE",
+   "n": 1,
+   "j": 0.17,
+   "shared": [
+    "Channel, trust and in-person vs online"
+   ],
+   "note": null
+  },
+  {
+   "a": "SEG",
+   "b": "DIS",
+   "n": 2,
+   "j": 0.33,
+   "shared": [
+    "Jobs to be done and customer choice",
+    "Segmentation, targeting, positioning"
+   ],
+   "note": "Disruption is a segmentation story: overserved and underserved customers, low-end vs new-market footholds. Pick the segment the incumbent ignores."
+  },
+  {
+   "a": "SEG",
+   "b": "DIS4",
+   "n": 2,
+   "j": 0.4,
+   "shared": [
+    "Jobs to be done and customer choice",
+    "Segmentation, targeting, positioning"
+   ],
+   "note": null
+  },
+  {
+   "a": "SEG",
+   "b": "WEF",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "SEG",
+   "b": "KAH",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "UE",
+   "b": "DIS",
+   "n": 1,
+   "j": 0.12,
+   "shared": [
+    "Business model and revenue model"
+   ],
+   "note": "Disruptors win low-end customers at lower prices, so their unit economics must work at 'good enough' cost."
+  },
+  {
+   "a": "UE",
+   "b": "DIS4",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "UE",
+   "b": "WEF",
+   "n": 0,
+   "j": 0.0,
+   "shared": [],
+   "note": null
+  },
+  {
+   "a": "UE",
+   "b": "KAH",
+   "n": 2,
+   "j": 0.15,
+   "shared": [
+    "Business model and revenue model",
+    "Growth rate, scaling and sustainability"
+   ],
+   "note": "Kahn's revenue-model innovation is a unit-economics change: how the product, service and price mix generates revenue."
+  },
+  {
+   "a": "DIS",
+   "b": "DIS4",
+   "n": 4,
+   "j": 0.8,
+   "shared": [
+    "Disruption: low-end and new-market footholds",
+    "Incremental vs radical, sustaining vs disruptive",
+    "Jobs to be done and customer choice",
+    "Segmentation, targeting, positioning"
+   ],
+   "note": "One is the primary source, the other a short summary. Both stress that disruption is a process, not a product, and that Uber-type success does not equal disruption."
+  },
+  {
+   "a": "DIS",
+   "b": "WEF",
+   "n": 1,
+   "j": 0.12,
+   "shared": [
+    "Incremental vs radical, sustaining vs disruptive"
+   ],
+   "note": null
+  },
+  {
+   "a": "DIS",
+   "b": "KAH",
+   "n": 2,
+   "j": 0.14,
+   "shared": [
+    "Business model and revenue model",
+    "Incremental vs radical, sustaining vs disruptive"
+   ],
+   "note": null
+  },
+  {
+   "a": "DIS4",
+   "b": "WEF",
+   "n": 1,
+   "j": 0.14,
+   "shared": [
+    "Incremental vs radical, sustaining vs disruptive"
+   ],
+   "note": null
+  },
+  {
+   "a": "DIS4",
+   "b": "KAH",
+   "n": 1,
+   "j": 0.07,
+   "shared": [
+    "Incremental vs radical, sustaining vs disruptive"
+   ],
+   "note": null
+  },
+  {
+   "a": "WEF",
+   "b": "KAH",
+   "n": 1,
+   "j": 0.07,
+   "shared": [
+    "Incremental vs radical, sustaining vs disruptive"
+   ],
+   "note": "Kahn's radical, new-to-the-world products are what the WEF list is made of. Kahn warns they carry more risk and need a portfolio."
+  }
+ ],
+ "rosetta": [
+  [
+   "Understand what the customer really needs",
+   [
+    [
+     "JTBD",
+     "the job / progress in a circumstance"
+    ],
+    [
+     "LDK",
+     "immersion to reach hidden needs"
+    ],
+    [
+     "DNA",
+     "observing"
+    ],
+    [
+     "KAH",
+     "empathetic, people-centric mindset"
+    ],
+    [
+     "ACK",
+     "empathy (and its limits)"
+    ],
+    [
+     "SEG",
+     "needs-based segments"
+    ],
+    [
+     "DIS",
+     "overserved, underserved, nonconsumers"
+    ]
+   ]
+  ],
+  [
+   "Do not trust your own assumptions",
+   [
+    [
+     "LDK",
+     "biases; articulation: what would have to be true"
+    ],
+    [
+     "JTBD",
+     "correlation is not causation"
+    ],
+    [
+     "DNA",
+     "questioning"
+    ],
+    [
+     "ACK",
+     "empathy over expertise; who have you talked to?"
+    ],
+    [
+     "BH",
+     "candid self-examination: can I execute?"
+    ]
+   ]
+  ],
+  [
+   "Learn cheaply before committing",
+   [
+    [
+     "LDK",
+     "pre-experience, learning in action"
+    ],
+    [
+     "DNA",
+     "experimenting"
+    ],
+    [
+     "KAH",
+     "stage gates that kill projects; failure is part of it"
+    ],
+    [
+     "ACK",
+     "have you tried it before we spend the money?"
+    ],
+    [
+     "BH",
+     "use few sources of uniqueness when cash is tight"
+    ],
+    [
+     "DIS",
+     "a 'good enough' foothold"
+    ]
+   ]
+  ],
+  [
+   "An idea is not an innovation until it is delivered",
+   [
+    [
+     "KAH",
+     "Deliver phase; innovation is not invention"
+    ],
+    [
+     "ACK",
+     "ideas over implementation"
+    ],
+    [
+     "BH",
+     "execution: resources, organization, founder's role"
+    ],
+    [
+     "DIS",
+     "process, not product: adoption by mainstream"
+    ],
+    [
+     "UE",
+     "does it pay back?"
+    ]
+   ]
+  ],
+  [
+   "Who to serve first",
+   [
+    [
+     "SEG",
+     "target segment, beachhead"
+    ],
+    [
+     "DIS",
+     "low-end vs new-market foothold"
+    ],
+    [
+     "JTBD",
+     "a circumstance, not a demographic"
+    ],
+    [
+     "BH",
+     "a niche big enough but not giant bait"
+    ],
+    [
+     "KAH",
+     "market development vs diversification"
+    ]
+   ]
+  ],
+  [
+   "How growth is paid for",
+   [
+    [
+     "UE",
+     "LTV:CAC, payback, churn"
+    ],
+    [
+     "BH",
+     "sustainable growth formula; profit and growth test"
+    ],
+    [
+     "KAH",
+     "revenue model innovation"
+    ],
+    [
+     "DIS4",
+     "low-end margins"
+    ]
+   ]
+  ],
+  [
+   "People and mindset",
+   [
+    [
+     "KAH",
+     "mindset: T-shaped, five skills, comfortable with failure"
+    ],
+    [
+     "DNA",
+     "discovery skills, mostly learned"
+    ],
+    [
+     "MB",
+     "type and preferences"
+    ],
+    [
+     "LDK",
+     "employee buy-in, diverse teams"
+    ],
+    [
+     "BH",
+     "talent: you can't coach height"
+    ],
+    [
+     "ACK",
+     "radical collaboration and its limits"
+    ]
+   ]
+  ],
+  [
+   "How much change: small or big?",
+   [
+    [
+     "KAH",
+     "incremental to radical continuum; portfolio"
+    ],
+    [
+     "DIS",
+     "sustaining vs disruptive"
+    ],
+    [
+     "DIS4",
+     "not every fire is dangerous"
+    ],
+    [
+     "WEF",
+     "emerging, radical technologies"
+    ],
+    [
+     "BH",
+     "wave rider vs wave creator"
+    ]
+   ]
+  ]
+ ],
+ "concepts": {
+  "goals_strategy": "Goals, then strategy, then execution",
+  "founder_role": "Founder's role and founder-company fit",
+  "growth_scaling": "Growth rate, scaling and sustainability",
+  "risk_portfolio": "Risk, portfolio and killing weak ideas",
+  "segment_target": "Segmentation, targeting, positioning",
+  "unit_econ": "Unit economics (CAC, LTV, payback)",
+  "exec_deliver": "Execution and delivery (idea is not innovation)",
+  "people_team": "People, teams and culture",
+  "incr_radical": "Incremental vs radical, sustaining vs disruptive",
+  "biz_model": "Business model and revenue model",
+  "discovery_skills": "Discovery skills: associate, question, observe, network, experiment",
+  "experiment_proto": "Experimenting and prototyping cheaply",
+  "human_centered": "Human-centered: immersion, empathy, observation",
+  "mindset": "Innovation mindset",
+  "individual_diff": "Individual differences and personality",
+  "jtbd": "Jobs to be done and customer choice",
+  "hidden_needs": "Hidden needs, correlation vs causation",
+  "disruption_foothold": "Disruption: low-end and new-market footholds",
+  "assumptions_bias": "Surfacing assumptions and biases",
+  "ecosystem": "Ecosystems, co-creation and open innovation",
+  "process_discover": "Process steps: discover, ideate, test",
+  "channel_trust": "Channel, trust and in-person vs online",
+  "critique_theater": "Critique: innovation theater",
+  "scaling_pilot": "Pilot-to-scale gap",
+  "foresight": "Foresight and emerging technology",
+  "timing_wave": "Timing, waves and hype",
+  "outcome_process_mindset": "Outcome, process, mindset"
+ }
+}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const fmt = s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const P = Object.fromEntries(D.papers.map(p=>[p.id,p]));
+const K = Object.fromEntries(D.cases.map(c=>[c.id,c]));
+const cell = {}; D.cells.forEach(c=>cell[c.p+'|'+c.c]=c);
+const SC = ['None','Touches','Clear','Central'];
+
+/* stats */
+(function(){
+  const nz = D.cells.filter(c=>c.s>0).length;
+  const c3 = D.cells.filter(c=>c.s==3).length;
+  const items=[[D.papers.length,'readings'],[D.cases.length,'cases and movies'],[nz,'explained cells'],[c3,'central links']];
+  $('#stats').innerHTML = items.map(i=>`<div class="stat"><b>${i[0]}</b><span>${i[1]}</span></div>`).join('');
+  $('#legend').innerHTML = `<span class="sw"><span class="sq s1"></span>1 Touches</span><span class="sw"><span class="sq s2"></span>2 Clear</span><span class="sw"><span class="sq s3"></span>3 Central</span>`;
+})();
+
+/* matrix */
+let filter='all', selected=null;
+function renderMatrix(){
+  const cols = D.cases.filter(c=>filter==='all'||c.kind===filter);
+  let h = '<thead><tr><th class="rh">Reading</th>';
+  cols.forEach(c=>{h+=`<th class="k-${c.kind}" scope="col"><div><span class="d">${c.date}</span>${esc(c.short)}</div></th>`});
+  h += '<th class="sum">Σ</th></tr></thead><tbody>';
+  D.papers.forEach(p=>{
+    let sum=0; let row=`<tr><th class="rh" scope="row"><span class="d">${p.date}</span><br><a href="#p-${p.id}" data-open="${p.id}">${esc(p.short)}</a></th>`;
+    cols.forEach(c=>{const x=cell[p.id+'|'+c.id]; const s=x?x.s:0; sum+=s;
+      row+=`<td><button class="s${s}" data-p="${p.id}" data-c="${c.id}" ${s?'':'tabindex="-1"'} aria-label="${esc(p.short)} by ${esc(c.short)}: ${SC[s]}">${s||''}</button></td>`});
+    h += row+`<td class="sum">${sum}</td></tr>`;
+  });
+  h += '<tr><th class="rh sum" scope="row" style="text-align:left">Σ per case</th>';
+  cols.forEach(c=>{let t=0;D.papers.forEach(p=>{const x=cell[p.id+'|'+c.id]; if(x)t+=x.s}); h+=`<td class="sum">${t}</td>`});
+  h += '<td class="sum"></td></tr></tbody>';
+  $('#mx').innerHTML=h;
+}
+function tools(){
+  const defs=[['all','All'],['case','Cases only'],['movie','Movies only']];
+  $('#mxtools').innerHTML = defs.map(d=>`<button data-f="${d[0]}" aria-pressed="${filter===d[0]}">${d[1]}</button>`).join('');
+}
+$('#mxtools').addEventListener('click',e=>{const b=e.target.closest('button[data-f]'); if(!b)return; filter=b.dataset.f; tools(); renderMatrix(); closeSheet();});
+$('#mx').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-open]'); if(a){const d=document.getElementById('p-'+a.dataset.open); if(d)d.open=true; return;}
+  const b=e.target.closest('button[data-p]'); if(!b) return;
+  const x=cell[b.dataset.p+'|'+b.dataset.c];
+  document.querySelectorAll('#mx button[aria-pressed]').forEach(z=>z.removeAttribute('aria-pressed'));
+  const p=P[b.dataset.p], c=K[b.dataset.c];
+  if(!x){ showSheet(`${p.short} × ${c.short}`,0,'No clear link. This reading does not add much to this case.',metaFor(p,c)); }
+  else { b.setAttribute('aria-pressed','true'); showSheet(`${p.short} × ${c.short}`,x.s,fmt(x.t),metaFor(p,c),true); }
+});
+function metaFor(p,c){ return ''; }
+function showSheet(title,s,txt,meta,html){
+  $('#sh_t').textContent=title;
+  const pl=$('#sh_pill'); pl.textContent=`${s} ${SC[s]}`; pl.className='pill'+(s>=2?' p'+s:'');
+  $('#sh_txt').innerHTML = html?txt:esc(txt); $('#sh_meta').innerHTML=meta;
+  $('#sheet').classList.remove('hide');
+}
+function closeSheet(){ $('#sheet').classList.add('hide'); document.querySelectorAll('button[aria-pressed="true"][data-p],button[aria-pressed="true"][data-a]').forEach(z=>z.removeAttribute('aria-pressed')); }
+$('#sh_x').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* by paper */
+(function(){
+  $('#paperlist').innerHTML = D.papers.map(p=>{
+    const items = D.cases.map(c=>({c,x:cell[p.id+'|'+c.id]})).filter(o=>o.x&&o.x.s>0).sort((a,b)=>b.x.s-a.x.s);
+    return `<details class="paper" id="p-${p.id}"><summary><span class="t">${esc(p.title)}</span><span class="a">${esc(p.author)} · ${p.date}</span></summary>
+    <div class="pbody"><p class="gist">${esc(p.gist)}</p>
+    <div class="vocab">${p.vocab.map(v=>`<div><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>`).join('')}</div>
+    <div class="cs">${items.map(o=>`<div class="item s${o.x.s}"><span class="pill p${o.x.s}">${o.x.s}</span><div><h4>${esc(o.c.title)}</h4><p>${fmt(o.x.t)}</p></div></div>`).join('')}</div></div></details>`;
+  }).join('');
+  $('#openall').onclick=()=>document.querySelectorAll('details.paper').forEach(d=>d.open=true);
+  $('#closeall').onclick=()=>document.querySelectorAll('details.paper').forEach(d=>d.open=false);
+})();
+
+/* case verdicts */
+(function(){
+  $('#caselist').innerHTML = D.cases.map(c=>{
+    const top = D.papers.map(p=>({p,x:cell[p.id+'|'+c.id]})).filter(o=>o.x&&o.x.s===3);
+    return `<article class="card"><div class="kind">${c.kind} · ${c.date}</div><h3>${esc(c.title)}</h3><p class="syn">${esc(c.synopsis)}</p>
+    <div><div class="rg">Did right</div><ul>${c.right.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
+    <div><div class="wg">Did wrong</div><ul>${c.wrong.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
+    ${top.length?`<div class="top3">${top.map(o=>`<a href="#p-${o.p.id}" data-open="${o.p.id}">${esc(o.p.short)}</a>`).join('')}</div>`:''}
+    </article>`}).join('');
+  document.addEventListener('click',e=>{const a=e.target.closest('.top3 a[data-open]'); if(a){const d=document.getElementById('p-'+a.dataset.open); if(d)d.open=true;}});
+})();
+
+/* rosetta */
+$('#rosettalist').innerHTML = D.rosetta.map(r=>`<div class="rrow"><h3>${esc(r[0])}</h3><dl>${r[1].map(t=>`<div><dt>${esc(P[t[0]].short.split(' ')[0])}</dt><dd>${esc(t[1])}</dd></div>`).join('')}</dl></div>`).join('');
+
+/* cross */
+(function(){
+  const ids=D.papers.map(p=>p.id), by={};
+  D.cross.forEach(c=>{by[c.a+'|'+c.b]=c; by[c.b+'|'+c.a]=c});
+  const max=Math.max(...D.cross.map(c=>c.n));
+  const lvl=n=>n===0?0:n<=1?1:n<=3?2:3;
+  let h='<thead><tr><th class="rh"></th>'+ids.slice(0,-1).map(i=>`<th scope="col"><div><span class="d">${P[i].date}</span>${esc(P[i].short)}</div></th>`).join('')+'</tr></thead><tbody>';
+  ids.slice(1).forEach((r,ri)=>{
+    h+=`<tr><th class="rh" scope="row"><span class="d">${P[r].date}</span><br>${esc(P[r].short)}</th>`;
+    ids.slice(0,-1).forEach((c,ci)=>{
+      if(ci>=ri+1){h+='<td></td>';return}
+      const x=by[r+'|'+c]; h+=`<td><button class="s${lvl(x.n)}" data-a="${c}" data-b="${r}" aria-label="${esc(P[c].short)} and ${esc(P[r].short)}: ${x.n} shared concepts">${x.n}</button></td>`;
+    });
+    h+='</tr>';
+  });
+  $('#xmx').innerHTML=h+'</tbody>';
+  $('#xmx').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-a]'); if(!b)return;
+    const x=by[b.dataset.a+'|'+b.dataset.b];
+    document.querySelectorAll('#xmx button[aria-pressed]').forEach(z=>z.removeAttribute('aria-pressed'));
+    b.setAttribute('aria-pressed','true');
+    const txt=(x.note?esc(x.note)+'<br><br>':'')+(x.shared.length?'<strong>Shared concepts:</strong> '+x.shared.map(esc).join('; ')+'.':'No shared concepts in my tagging.');
+    $('#sh_t').textContent=`${P[x.a].short} × ${P[x.b].short}`;
+    const pl=$('#sh_pill'); pl.textContent=`${x.n} shared`; pl.className='pill'+(x.n>=4?' p3':x.n>=2?' p2':'');
+    $('#sh_txt').innerHTML=txt; $('#sh_meta').textContent='';
+    $('#sheet').classList.remove('hide');
+  });
+  const top=[...D.cross].sort((a,b)=>b.n-a.n||b.j-a.j).slice(0,10);
+  $('#toppairs').innerHTML=top.map(x=>`<li><strong>${esc(P[x.a].short)} × ${esc(P[x.b].short)}</strong> (${x.n} shared). ${x.note?esc(x.note):esc(x.shared.slice(0,3).join('; '))+'.'}</li>`).join('');
+})();
+
+/* telesense */
+(function(){
+  const g=id=>+document.getElementById(id).value||0;
+  const $$=n=>'$'+Math.round(n).toLocaleString('en-US');
+  function calc(){
+    const price=g('i_price'),sub=g('i_sub'),hwc=g('i_hwc'),swc=g('i_swc'),term=Math.max(1,g('i_term'));
+    const rep=g('i_rep'),mtg=Math.max(.1,g('i_mtg')),close=Math.max(.01,g('i_close')/100),mpw=g('i_mpw'),wk=g('i_weeks');
+    const osp=g('i_ospend'),ocu=Math.max(1,g('i_ocust')),ret=g('i_ret')/100;
+    const rev=price+sub*term, cogs=hwc+swc*term, gp=rev-cogs, gm=rev?gp/rev:0;
+    const mps=mtg/close, sales=mpw*wk/mps, cacD=sales?rep/sales:Infinity;
+    const kept=ocu*(1-ret), cacOgross=osp/ocu, cacOnet=kept?osp/kept:Infinity;
+    const upfront=price+12*sub-hwc-12*swc, mm=sub-swc;
+    const pay=c=>c<=upfront?0:12+(c-upfront)/mm;
+    const pd=pay(cacD), po=pay(cacOnet);
+    const pl=m=>m===0?'Month 0 (inside year-1 upfront cash)':(m>term?`Month ${m.toFixed(0)} (after the ${term}-month contract)`:`Month ${m.toFixed(0)}`);
+    const vd=gp/cacD, vo=gp/cacOnet;
+    const vv=r=>r>=3?'good':r>=1?'mid':'bad';
+    const maxv=Math.max(cacD,cacOnet,gp)*1.05;
+    $('#wbout').innerHTML=`
+    <div class="ocard"><h3>One customer over ${term} months</h3><table class="o">
+      <tr><td>Revenue</td><td>${$$(rev)}</td></tr><tr><td>Hardware and software cost</td><td>${$$(cogs)}</td></tr>
+      <tr><td>Gross profit (LTV over the contract)</td><td>${$$(gp)}</td></tr><tr><td>Gross margin</td><td>${(gm*100).toFixed(0)}%</td></tr>
+      <tr><td>Cash margin collected up front (year 1)</td><td>${$$(upfront)}</td></tr></table></div>
+    <div class="ocard"><h3>Direct sales</h3><table class="o">
+      <tr><td>Meetings per closed sale</td><td>${mps.toFixed(1)}</td></tr><tr><td>Closed sales per rep per year</td><td>${sales.toFixed(1)}</td></tr>
+      <tr><td>CAC (rep cost / sales)</td><td>${$$(cacD)}</td></tr><tr><td>LTV : CAC over contract</td><td class="verdict ${vv(vd)}">${vd.toFixed(2)}</td></tr>
+      <tr><td>Cash payback</td><td>${pl(pd)}</td></tr></table></div>
+    <div class="ocard"><h3>Online sales</h3><table class="o">
+      <tr><td>CAC per gross customer</td><td>${$$(cacOgross)}</td></tr><tr><td>CAC per kept customer after returns</td><td>${$$(cacOnet)}</td></tr>
+      <tr><td>LTV : CAC over contract</td><td class="verdict ${vv(vo)}">${vo.toFixed(2)}</td></tr><tr><td>Cash payback</td><td>${pl(po)}</td></tr></table>
+      <div class="bars" aria-hidden="true">
+        <div class="bar"><span>Gross profit / customer</span><i style="width:${gp/maxv*100}%"></i><span class="v">${$$(gp)}</span></div>
+        <div class="bar"><span>Direct CAC</span><i class="cacbar" style="width:${cacD/maxv*100}%"></i><span class="v">${$$(cacD)}</span></div>
+        <div class="bar"><span>Online CAC (kept)</span><i class="cacbar" style="width:${cacOnet/maxv*100}%"></i><span class="v">${$$(cacOnet)}</span></div>
+      </div></div>`;
+  }
+  document.getElementById('wbform').addEventListener('input',calc);
+  calc();
+  $('#wbnotes').innerHTML=[
+   'From the case: $3,400 hardware, $100 per month software, $700 hardware cost, $20 per month software cost, 2-year contract, year 1 paid up front. Rep cost $120K salary and commission plus $24K travel. Online budget $10K ads, $6K webinars, $12K AdWords, $35K part-time marketer, for about 75 customers. About 40% could be returned online.',
+   'Assumptions: "three meetings" is per prospect and 25% of visited prospects close, so about 12 meetings per sale. Visit days are Tuesday to Thursday at two meetings a day, which is 6 meetings a week. 46 selling weeks per year. Set weeks to 52 for the best case.',
+   'Left out: installation labor (2 days at first, then about 1), management overhead, financing cost, refunds on returned hardware, and renewals after the contract. Returns are treated as customers lost after the spend.',
+   'Reading it: under these inputs one rep costs more to land a customer than the contract earns, so direct selling only pays back if customers renew. Online looks far cheaper but depends on the return rate; try 70% to see where it breaks.'
+  ].map(t=>`<li>${esc(t)}</li>`).join('');
+})();
+
+/* sources */
+
+tools(); renderMatrix();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
